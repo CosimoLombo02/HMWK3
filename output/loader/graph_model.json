@@ -1,0 +1,5957 @@
+{
+  "schema_version": "2.0",
+  "script_version": "2.0.0",
+  "description": "Typed directed system graph. Firewall permissions, declared business data flows, trust relationships and host/service inventory are represented as different edge/node types.",
+  "dfd_process_abstraction": "One logical process per host, named using the host role. Network services and local-only components remain separate inventory nodes.",
+  "nodes": [
+    {
+      "id": "zone:internet",
+      "type": "zone",
+      "label": "internet",
+      "trusted": false
+    },
+    {
+      "id": "zone:dmz",
+      "type": "zone",
+      "label": "dmz",
+      "trusted": false
+    },
+    {
+      "id": "zone:corp-lan",
+      "type": "zone",
+      "label": "corp-lan",
+      "trusted": true
+    },
+    {
+      "id": "zone:server-lan",
+      "type": "zone",
+      "label": "server-lan",
+      "trusted": true
+    },
+    {
+      "id": "zone:dev-lan",
+      "type": "zone",
+      "label": "dev-lan",
+      "trusted": true
+    },
+    {
+      "id": "zone:db-zone",
+      "type": "zone",
+      "label": "db-zone",
+      "trusted": true
+    },
+    {
+      "id": "zone:mgmt",
+      "type": "zone",
+      "label": "mgmt",
+      "trusted": true
+    },
+    {
+      "id": "network:INTERNET",
+      "type": "network_endpoint",
+      "label": "INTERNET",
+      "zone": "internet",
+      "synthetic": true,
+      "description": "Aggregate endpoint used to represent wildcard Internet firewall selectors."
+    },
+    {
+      "id": "external:ext-customer",
+      "type": "external_entity",
+      "label": "Customer",
+      "source_id": "ext-customer",
+      "zone": "internet"
+    },
+    {
+      "id": "external:ext-employee",
+      "type": "external_entity",
+      "label": "Employee",
+      "source_id": "ext-employee",
+      "zone": "internet"
+    },
+    {
+      "id": "external:ext-partner",
+      "type": "external_entity",
+      "label": "Partner",
+      "source_id": "ext-partner",
+      "zone": "internet"
+    },
+    {
+      "id": "host:H01",
+      "type": "host",
+      "label": "web-shop",
+      "zone": "dmz",
+      "os": "Ubuntu 20.04",
+      "role": "Public e-commerce front end",
+      "criticality": 4
+    },
+    {
+      "id": "process:H01",
+      "type": "process",
+      "label": "Public e-commerce front end",
+      "host_id": "H01",
+      "host_name": "web-shop",
+      "zone": "dmz",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H01:http",
+      "type": "service",
+      "label": "http",
+      "host_id": "H01",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "port": 80,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "service:H01:https",
+      "type": "service",
+      "label": "https",
+      "host_id": "H01",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "port": 443,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H01:catalogue",
+      "type": "data_store",
+      "label": "catalogue",
+      "host_id": "H01",
+      "zone": "dmz"
+    },
+    {
+      "id": "datastore:H01:orders-cache",
+      "type": "data_store",
+      "label": "orders-cache",
+      "host_id": "H01",
+      "zone": "dmz"
+    },
+    {
+      "id": "account:H01:1",
+      "type": "account",
+      "label": "www-data",
+      "host_id": "H01",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H02",
+      "type": "host",
+      "label": "dns",
+      "zone": "dmz",
+      "os": "Debian 11",
+      "role": "Public DNS",
+      "criticality": 2
+    },
+    {
+      "id": "process:H02",
+      "type": "process",
+      "label": "Public DNS",
+      "host_id": "H02",
+      "host_name": "dns",
+      "zone": "dmz",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H02:dns",
+      "type": "service",
+      "label": "dns",
+      "host_id": "H02",
+      "product": "BIND",
+      "version": "9.16.1",
+      "port": 53,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H02:zone-files",
+      "type": "data_store",
+      "label": "zone-files",
+      "host_id": "H02",
+      "zone": "dmz"
+    },
+    {
+      "id": "account:H02:1",
+      "type": "account",
+      "label": "bind",
+      "host_id": "H02",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H03",
+      "type": "host",
+      "label": "mail-gw",
+      "zone": "dmz",
+      "os": "Windows Server 2016",
+      "role": "Mail gateway",
+      "criticality": 3
+    },
+    {
+      "id": "process:H03",
+      "type": "process",
+      "label": "Mail gateway",
+      "host_id": "H03",
+      "host_name": "mail-gw",
+      "zone": "dmz",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H03:smtp",
+      "type": "service",
+      "label": "smtp",
+      "host_id": "H03",
+      "product": "Microsoft Exchange Server",
+      "version": "2016 CU18",
+      "port": 25,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "service:H03:https",
+      "type": "service",
+      "label": "https",
+      "host_id": "H03",
+      "product": "Microsoft Exchange Server",
+      "version": "2016 CU18",
+      "port": 443,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H03:mailboxes",
+      "type": "data_store",
+      "label": "mailboxes",
+      "host_id": "H03",
+      "zone": "dmz"
+    },
+    {
+      "id": "account:H03:1",
+      "type": "account",
+      "label": "SYSTEM",
+      "host_id": "H03",
+      "privilege": "root"
+    },
+    {
+      "id": "host:H04",
+      "type": "host",
+      "label": "vpn-gw",
+      "zone": "dmz",
+      "os": "Pulse Secure appliance",
+      "role": "Remote-access VPN",
+      "criticality": 4
+    },
+    {
+      "id": "process:H04",
+      "type": "process",
+      "label": "Remote-access VPN",
+      "host_id": "H04",
+      "host_name": "vpn-gw",
+      "zone": "dmz",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H04:https",
+      "type": "service",
+      "label": "https",
+      "host_id": "H04",
+      "product": "Pulse Connect Secure",
+      "version": "9.0R3",
+      "port": 443,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H04:vpn-credentials",
+      "type": "data_store",
+      "label": "vpn-credentials",
+      "host_id": "H04",
+      "zone": "dmz"
+    },
+    {
+      "id": "account:H04:1",
+      "type": "account",
+      "label": "admin",
+      "host_id": "H04",
+      "privilege": "root"
+    },
+    {
+      "id": "host:H05",
+      "type": "host",
+      "label": "ftp-partners",
+      "zone": "dmz",
+      "os": "Ubuntu 18.04",
+      "role": "Partner file exchange",
+      "criticality": 1
+    },
+    {
+      "id": "process:H05",
+      "type": "process",
+      "label": "Partner file exchange",
+      "host_id": "H05",
+      "host_name": "ftp-partners",
+      "zone": "dmz",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H05:ftp",
+      "type": "service",
+      "label": "ftp",
+      "host_id": "H05",
+      "product": "vsftpd",
+      "version": "2.3.4",
+      "port": 21,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H05:partner-files",
+      "type": "data_store",
+      "label": "partner-files",
+      "host_id": "H05",
+      "zone": "dmz"
+    },
+    {
+      "id": "account:H05:1",
+      "type": "account",
+      "label": "ftp",
+      "host_id": "H05",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H06",
+      "type": "host",
+      "label": "reverse-proxy",
+      "zone": "dmz",
+      "os": "Debian 11",
+      "role": "Reverse proxy for intranet apps",
+      "criticality": 2
+    },
+    {
+      "id": "process:H06",
+      "type": "process",
+      "label": "Reverse proxy for intranet apps",
+      "host_id": "H06",
+      "host_name": "reverse-proxy",
+      "zone": "dmz",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H06:http",
+      "type": "service",
+      "label": "http",
+      "host_id": "H06",
+      "product": "nginx",
+      "version": "1.22.1",
+      "port": 80,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "account:H06:1",
+      "type": "account",
+      "label": "www",
+      "host_id": "H06",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H07",
+      "type": "host",
+      "label": "ws-reception",
+      "zone": "corp-lan",
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "criticality": 1
+    },
+    {
+      "id": "process:H07",
+      "type": "process",
+      "label": "Corporate endpoint",
+      "host_id": "H07",
+      "host_name": "ws-reception",
+      "zone": "corp-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H07:smb",
+      "type": "service",
+      "label": "smb",
+      "host_id": "H07",
+      "product": "SMBv1",
+      "version": "1.0",
+      "port": 445,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H07:user-files",
+      "type": "data_store",
+      "label": "user-files",
+      "host_id": "H07",
+      "zone": "corp-lan"
+    },
+    {
+      "id": "account:H07:1",
+      "type": "account",
+      "label": "user",
+      "host_id": "H07",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H08",
+      "type": "host",
+      "label": "ws-finance",
+      "zone": "corp-lan",
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "criticality": 3
+    },
+    {
+      "id": "process:H08",
+      "type": "process",
+      "label": "Corporate endpoint",
+      "host_id": "H08",
+      "host_name": "ws-finance",
+      "zone": "corp-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H08:rdp",
+      "type": "service",
+      "label": "rdp",
+      "host_id": "H08",
+      "product": "Microsoft RDP",
+      "version": "6.1",
+      "port": 3389,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H08:user-files",
+      "type": "data_store",
+      "label": "user-files",
+      "host_id": "H08",
+      "zone": "corp-lan"
+    },
+    {
+      "id": "account:H08:1",
+      "type": "account",
+      "label": "user",
+      "host_id": "H08",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H09",
+      "type": "host",
+      "label": "ws-engineer",
+      "zone": "corp-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "criticality": 1
+    },
+    {
+      "id": "process:H09",
+      "type": "process",
+      "label": "Corporate endpoint",
+      "host_id": "H09",
+      "host_name": "ws-engineer",
+      "zone": "corp-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "local_component:H09:polkit",
+      "type": "local_component",
+      "label": "polkit",
+      "host_id": "H09",
+      "product": "polkit",
+      "version": "0.105",
+      "port": null,
+      "port_semantics": "local_only"
+    },
+    {
+      "id": "datastore:H09:user-files",
+      "type": "data_store",
+      "label": "user-files",
+      "host_id": "H09",
+      "zone": "corp-lan"
+    },
+    {
+      "id": "account:H09:1",
+      "type": "account",
+      "label": "user",
+      "host_id": "H09",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H10",
+      "type": "host",
+      "label": "ws-hr",
+      "zone": "corp-lan",
+      "os": "Windows 10 1909",
+      "role": "Corporate endpoint",
+      "criticality": 3
+    },
+    {
+      "id": "process:H10",
+      "type": "process",
+      "label": "Corporate endpoint",
+      "host_id": "H10",
+      "host_name": "ws-hr",
+      "zone": "corp-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H10:spooler",
+      "type": "service",
+      "label": "spooler",
+      "host_id": "H10",
+      "product": "Print Spooler",
+      "version": "10.0.18363",
+      "port": 445,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H10:user-files",
+      "type": "data_store",
+      "label": "user-files",
+      "host_id": "H10",
+      "zone": "corp-lan"
+    },
+    {
+      "id": "account:H10:1",
+      "type": "account",
+      "label": "user",
+      "host_id": "H10",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H11",
+      "type": "host",
+      "label": "ws-admin",
+      "zone": "corp-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "criticality": 4
+    },
+    {
+      "id": "process:H11",
+      "type": "process",
+      "label": "Corporate endpoint",
+      "host_id": "H11",
+      "host_name": "ws-admin",
+      "zone": "corp-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "local_component:H11:sudo",
+      "type": "local_component",
+      "label": "sudo",
+      "host_id": "H11",
+      "product": "sudo",
+      "version": "1.8.31",
+      "port": null,
+      "port_semantics": "local_only"
+    },
+    {
+      "id": "service:H11:ssh",
+      "type": "service",
+      "label": "ssh",
+      "host_id": "H11",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H11:user-files",
+      "type": "data_store",
+      "label": "user-files",
+      "host_id": "H11",
+      "zone": "corp-lan"
+    },
+    {
+      "id": "datastore:H11:domain-admin-credentials-cached",
+      "type": "data_store",
+      "label": "domain-admin-credentials-cached",
+      "host_id": "H11",
+      "zone": "corp-lan"
+    },
+    {
+      "id": "account:H11:1",
+      "type": "account",
+      "label": "sysadmin",
+      "host_id": "H11",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H12",
+      "type": "host",
+      "label": "printer-floor2",
+      "zone": "corp-lan",
+      "os": "Embedded",
+      "role": "Corporate endpoint",
+      "criticality": 1
+    },
+    {
+      "id": "process:H12",
+      "type": "process",
+      "label": "Corporate endpoint",
+      "host_id": "H12",
+      "host_name": "printer-floor2",
+      "zone": "corp-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H12:http",
+      "type": "service",
+      "label": "http",
+      "host_id": "H12",
+      "product": "Embedded web UI",
+      "version": "1.0",
+      "port": 80,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H12:user-files",
+      "type": "data_store",
+      "label": "user-files",
+      "host_id": "H12",
+      "zone": "corp-lan"
+    },
+    {
+      "id": "account:H12:1",
+      "type": "account",
+      "label": "user",
+      "host_id": "H12",
+      "privilege": "user"
+    },
+    {
+      "id": "misconfiguration:MC1",
+      "type": "misconfiguration",
+      "label": "MC1",
+      "host_id": "H12",
+      "description": "Default administrator credentials on web UI",
+      "service": "http",
+      "grants": "user"
+    },
+    {
+      "id": "host:H13",
+      "type": "host",
+      "label": "dc01",
+      "zone": "server-lan",
+      "os": "Windows Server 2016",
+      "role": "Domain controller",
+      "criticality": 5
+    },
+    {
+      "id": "process:H13",
+      "type": "process",
+      "label": "Domain controller",
+      "host_id": "H13",
+      "host_name": "dc01",
+      "zone": "server-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H13:ldap",
+      "type": "service",
+      "label": "ldap",
+      "host_id": "H13",
+      "product": "Active Directory",
+      "version": "2016",
+      "port": 389,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "service:H13:smb",
+      "type": "service",
+      "label": "smb",
+      "host_id": "H13",
+      "product": "Active Directory",
+      "version": "2016",
+      "port": 445,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "service:H13:netlogon",
+      "type": "service",
+      "label": "netlogon",
+      "host_id": "H13",
+      "product": "Netlogon",
+      "version": "2016",
+      "port": 445,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H13:ad-database",
+      "type": "data_store",
+      "label": "ad-database",
+      "host_id": "H13",
+      "zone": "server-lan"
+    },
+    {
+      "id": "datastore:H13:password-hashes",
+      "type": "data_store",
+      "label": "password-hashes",
+      "host_id": "H13",
+      "zone": "server-lan"
+    },
+    {
+      "id": "account:H13:1",
+      "type": "account",
+      "label": "Administrator",
+      "host_id": "H13",
+      "privilege": "root"
+    },
+    {
+      "id": "host:H14",
+      "type": "host",
+      "label": "fileserver",
+      "zone": "server-lan",
+      "os": "Ubuntu 16.04",
+      "role": "File server",
+      "criticality": 3
+    },
+    {
+      "id": "process:H14",
+      "type": "process",
+      "label": "File server",
+      "host_id": "H14",
+      "host_name": "fileserver",
+      "zone": "server-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H14:smb",
+      "type": "service",
+      "label": "smb",
+      "host_id": "H14",
+      "product": "Samba",
+      "version": "4.5.9",
+      "port": 445,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H14:shared-documents",
+      "type": "data_store",
+      "label": "shared-documents",
+      "host_id": "H14",
+      "zone": "server-lan"
+    },
+    {
+      "id": "account:H14:1",
+      "type": "account",
+      "label": "smbuser",
+      "host_id": "H14",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H15",
+      "type": "host",
+      "label": "wiki",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Intranet wiki",
+      "criticality": 2
+    },
+    {
+      "id": "process:H15",
+      "type": "process",
+      "label": "Intranet wiki",
+      "host_id": "H15",
+      "host_name": "wiki",
+      "zone": "server-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H15:http",
+      "type": "service",
+      "label": "http",
+      "host_id": "H15",
+      "product": "Atlassian Confluence",
+      "version": "7.18.0",
+      "port": 8090,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H15:internal-docs",
+      "type": "data_store",
+      "label": "internal-docs",
+      "host_id": "H15",
+      "zone": "server-lan"
+    },
+    {
+      "id": "account:H15:1",
+      "type": "account",
+      "label": "confluence",
+      "host_id": "H15",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H16",
+      "type": "host",
+      "label": "gitlab",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Source code and CI",
+      "criticality": 4
+    },
+    {
+      "id": "process:H16",
+      "type": "process",
+      "label": "Source code and CI",
+      "host_id": "H16",
+      "host_name": "gitlab",
+      "zone": "server-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H16:https",
+      "type": "service",
+      "label": "https",
+      "host_id": "H16",
+      "product": "GitLab CE",
+      "version": "13.9.3",
+      "port": 443,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "service:H16:ssh",
+      "type": "service",
+      "label": "ssh",
+      "host_id": "H16",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H16:source-code",
+      "type": "data_store",
+      "label": "source-code",
+      "host_id": "H16",
+      "zone": "server-lan"
+    },
+    {
+      "id": "datastore:H16:deploy-keys",
+      "type": "data_store",
+      "label": "deploy-keys",
+      "host_id": "H16",
+      "zone": "server-lan"
+    },
+    {
+      "id": "account:H16:1",
+      "type": "account",
+      "label": "git",
+      "host_id": "H16",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H17",
+      "type": "host",
+      "label": "app-server",
+      "zone": "server-lan",
+      "os": "Ubuntu 18.04",
+      "role": "Business application backend",
+      "criticality": 4
+    },
+    {
+      "id": "process:H17",
+      "type": "process",
+      "label": "Business application backend",
+      "host_id": "H17",
+      "host_name": "app-server",
+      "zone": "server-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H17:http",
+      "type": "service",
+      "label": "http",
+      "host_id": "H17",
+      "product": "Apache Struts",
+      "version": "2.3.31",
+      "port": 8080,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H17:session-data",
+      "type": "data_store",
+      "label": "session-data",
+      "host_id": "H17",
+      "zone": "server-lan"
+    },
+    {
+      "id": "datastore:H17:db-credentials",
+      "type": "data_store",
+      "label": "db-credentials",
+      "host_id": "H17",
+      "zone": "server-lan"
+    },
+    {
+      "id": "account:H17:1",
+      "type": "account",
+      "label": "tomcat",
+      "host_id": "H17",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H18",
+      "type": "host",
+      "label": "backup",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04 (kernel 5.10.0)",
+      "role": "Backup server",
+      "criticality": 4
+    },
+    {
+      "id": "process:H18",
+      "type": "process",
+      "label": "Backup server",
+      "host_id": "H18",
+      "host_name": "backup",
+      "zone": "server-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H18:ssh",
+      "type": "service",
+      "label": "ssh",
+      "host_id": "H18",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "local_component:H18:kernel",
+      "type": "local_component",
+      "label": "kernel",
+      "host_id": "H18",
+      "product": "Linux kernel",
+      "version": "5.10.0",
+      "port": null,
+      "port_semantics": "local_only"
+    },
+    {
+      "id": "datastore:H18:db-backups",
+      "type": "data_store",
+      "label": "db-backups",
+      "host_id": "H18",
+      "zone": "server-lan"
+    },
+    {
+      "id": "account:H18:1",
+      "type": "account",
+      "label": "backup",
+      "host_id": "H18",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H19",
+      "type": "host",
+      "label": "log-server",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Central logging",
+      "criticality": 3
+    },
+    {
+      "id": "process:H19",
+      "type": "process",
+      "label": "Central logging",
+      "host_id": "H19",
+      "host_name": "log-server",
+      "zone": "server-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H19:logstash",
+      "type": "service",
+      "label": "logstash",
+      "host_id": "H19",
+      "product": "Apache Log4j2 (Logstash)",
+      "version": "2.14.1",
+      "port": 5044,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H19:audit-logs",
+      "type": "data_store",
+      "label": "audit-logs",
+      "host_id": "H19",
+      "zone": "server-lan"
+    },
+    {
+      "id": "account:H19:1",
+      "type": "account",
+      "label": "logstash",
+      "host_id": "H19",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H20",
+      "type": "host",
+      "label": "db-customers",
+      "zone": "db-zone",
+      "os": "Ubuntu 14.04 (kernel 3.13)",
+      "role": "Customer database",
+      "criticality": 5
+    },
+    {
+      "id": "process:H20",
+      "type": "process",
+      "label": "Customer database",
+      "host_id": "H20",
+      "host_name": "db-customers",
+      "zone": "db-zone",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H20:mysql",
+      "type": "service",
+      "label": "mysql",
+      "host_id": "H20",
+      "product": "MySQL",
+      "version": "5.5.22",
+      "port": 3306,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "local_component:H20:kernel",
+      "type": "local_component",
+      "label": "kernel",
+      "host_id": "H20",
+      "product": "Linux kernel",
+      "version": "3.13",
+      "port": null,
+      "port_semantics": "local_only"
+    },
+    {
+      "id": "datastore:H20:customer-pii",
+      "type": "data_store",
+      "label": "customer-pii",
+      "host_id": "H20",
+      "zone": "db-zone"
+    },
+    {
+      "id": "datastore:H20:payment-tokens",
+      "type": "data_store",
+      "label": "payment-tokens",
+      "host_id": "H20",
+      "zone": "db-zone"
+    },
+    {
+      "id": "account:H20:1",
+      "type": "account",
+      "label": "mysql",
+      "host_id": "H20",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H21",
+      "type": "host",
+      "label": "db-finance",
+      "zone": "db-zone",
+      "os": "Ubuntu 20.04",
+      "role": "Finance database",
+      "criticality": 5
+    },
+    {
+      "id": "process:H21",
+      "type": "process",
+      "label": "Finance database",
+      "host_id": "H21",
+      "host_name": "db-finance",
+      "zone": "db-zone",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H21:postgres",
+      "type": "service",
+      "label": "postgres",
+      "host_id": "H21",
+      "product": "PostgreSQL",
+      "version": "12.9",
+      "port": 5432,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "local_component:H21:polkit",
+      "type": "local_component",
+      "label": "polkit",
+      "host_id": "H21",
+      "product": "polkit",
+      "version": "0.105",
+      "port": null,
+      "port_semantics": "local_only"
+    },
+    {
+      "id": "datastore:H21:ledger",
+      "type": "data_store",
+      "label": "ledger",
+      "host_id": "H21",
+      "zone": "db-zone"
+    },
+    {
+      "id": "datastore:H21:payroll",
+      "type": "data_store",
+      "label": "payroll",
+      "host_id": "H21",
+      "zone": "db-zone"
+    },
+    {
+      "id": "account:H21:1",
+      "type": "account",
+      "label": "postgres",
+      "host_id": "H21",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H22",
+      "type": "host",
+      "label": "db-hr",
+      "zone": "db-zone",
+      "os": "Debian 12",
+      "role": "HR database (fully patched)",
+      "criticality": 3
+    },
+    {
+      "id": "process:H22",
+      "type": "process",
+      "label": "HR database (fully patched)",
+      "host_id": "H22",
+      "host_name": "db-hr",
+      "zone": "db-zone",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H22:postgres",
+      "type": "service",
+      "label": "postgres",
+      "host_id": "H22",
+      "product": "PostgreSQL",
+      "version": "15.4",
+      "port": 5432,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H22:hr-records",
+      "type": "data_store",
+      "label": "hr-records",
+      "host_id": "H22",
+      "zone": "db-zone"
+    },
+    {
+      "id": "account:H22:1",
+      "type": "account",
+      "label": "postgres",
+      "host_id": "H22",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H23",
+      "type": "host",
+      "label": "dev-ws1",
+      "zone": "dev-lan",
+      "os": "Ubuntu 22.04",
+      "role": "Developer workstation",
+      "criticality": 2
+    },
+    {
+      "id": "process:H23",
+      "type": "process",
+      "label": "Developer workstation",
+      "host_id": "H23",
+      "host_name": "dev-ws1",
+      "zone": "dev-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H23:http",
+      "type": "service",
+      "label": "http",
+      "host_id": "H23",
+      "product": "Spring Framework on Tomcat",
+      "version": "5.3.17",
+      "port": 8080,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H23:source-checkouts",
+      "type": "data_store",
+      "label": "source-checkouts",
+      "host_id": "H23",
+      "zone": "dev-lan"
+    },
+    {
+      "id": "account:H23:1",
+      "type": "account",
+      "label": "dev1",
+      "host_id": "H23",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H24",
+      "type": "host",
+      "label": "test-cms",
+      "zone": "dev-lan",
+      "os": "Ubuntu 18.04",
+      "role": "Test CMS",
+      "criticality": 2
+    },
+    {
+      "id": "process:H24",
+      "type": "process",
+      "label": "Test CMS",
+      "host_id": "H24",
+      "host_name": "test-cms",
+      "zone": "dev-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H24:http",
+      "type": "service",
+      "label": "http",
+      "host_id": "H24",
+      "product": "Drupal",
+      "version": "8.4.5",
+      "port": 80,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H24:test-data",
+      "type": "data_store",
+      "label": "test-data",
+      "host_id": "H24",
+      "zone": "dev-lan"
+    },
+    {
+      "id": "account:H24:1",
+      "type": "account",
+      "label": "www-data",
+      "host_id": "H24",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H25",
+      "type": "host",
+      "label": "ci-runner",
+      "zone": "dev-lan",
+      "os": "Ubuntu 20.04",
+      "role": "CI runner",
+      "criticality": 3
+    },
+    {
+      "id": "process:H25",
+      "type": "process",
+      "label": "CI runner",
+      "host_id": "H25",
+      "host_name": "ci-runner",
+      "zone": "dev-lan",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "local_component:H25:sudo",
+      "type": "local_component",
+      "label": "sudo",
+      "host_id": "H25",
+      "product": "sudo",
+      "version": "1.8.31",
+      "port": null,
+      "port_semantics": "local_only"
+    },
+    {
+      "id": "service:H25:ssh",
+      "type": "service",
+      "label": "ssh",
+      "host_id": "H25",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H25:deploy-keys",
+      "type": "data_store",
+      "label": "deploy-keys",
+      "host_id": "H25",
+      "zone": "dev-lan"
+    },
+    {
+      "id": "account:H25:1",
+      "type": "account",
+      "label": "runner",
+      "host_id": "H25",
+      "privilege": "user"
+    },
+    {
+      "id": "host:H26",
+      "type": "host",
+      "label": "jump-host",
+      "zone": "mgmt",
+      "os": "Ubuntu 18.04",
+      "role": "Administrative jump host",
+      "criticality": 4
+    },
+    {
+      "id": "process:H26",
+      "type": "process",
+      "label": "Administrative jump host",
+      "host_id": "H26",
+      "host_name": "jump-host",
+      "zone": "mgmt",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H26:ssh",
+      "type": "service",
+      "label": "ssh",
+      "host_id": "H26",
+      "product": "OpenSSH",
+      "version": "7.7",
+      "port": 22,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H26:ssh-keys",
+      "type": "data_store",
+      "label": "ssh-keys",
+      "host_id": "H26",
+      "zone": "mgmt"
+    },
+    {
+      "id": "account:H26:1",
+      "type": "account",
+      "label": "ops",
+      "host_id": "H26",
+      "privilege": "user"
+    },
+    {
+      "id": "misconfiguration:MC2",
+      "type": "misconfiguration",
+      "label": "MC2",
+      "host_id": "H26",
+      "description": "SSH password authentication enabled, no lockout",
+      "service": "ssh",
+      "grants": "user"
+    },
+    {
+      "id": "host:H27",
+      "type": "host",
+      "label": "monitoring",
+      "zone": "mgmt",
+      "os": "Ubuntu 20.04",
+      "role": "Monitoring",
+      "criticality": 2
+    },
+    {
+      "id": "process:H27",
+      "type": "process",
+      "label": "Monitoring",
+      "host_id": "H27",
+      "host_name": "monitoring",
+      "zone": "mgmt",
+      "abstraction": "host_role_process",
+      "description": "Logical process represented by the host role for the Level-1 DFD."
+    },
+    {
+      "id": "service:H27:http",
+      "type": "service",
+      "label": "http",
+      "host_id": "H27",
+      "product": "Grafana",
+      "version": "8.3.0",
+      "port": 3000,
+      "port_semantics": "network_listener"
+    },
+    {
+      "id": "datastore:H27:dashboards",
+      "type": "data_store",
+      "label": "dashboards",
+      "host_id": "H27",
+      "zone": "mgmt"
+    },
+    {
+      "id": "account:H27:1",
+      "type": "account",
+      "label": "grafana",
+      "host_id": "H27",
+      "privilege": "user"
+    },
+    {
+      "id": "vulnerability:CVE-2011-2523",
+      "type": "vulnerability",
+      "label": "CVE-2011-2523"
+    },
+    {
+      "id": "vulnerability:CVE-2012-2122",
+      "type": "vulnerability",
+      "label": "CVE-2012-2122"
+    },
+    {
+      "id": "vulnerability:CVE-2016-5195",
+      "type": "vulnerability",
+      "label": "CVE-2016-5195"
+    },
+    {
+      "id": "vulnerability:CVE-2017-0144",
+      "type": "vulnerability",
+      "label": "CVE-2017-0144"
+    },
+    {
+      "id": "vulnerability:CVE-2017-5638",
+      "type": "vulnerability",
+      "label": "CVE-2017-5638"
+    },
+    {
+      "id": "vulnerability:CVE-2017-7494",
+      "type": "vulnerability",
+      "label": "CVE-2017-7494"
+    },
+    {
+      "id": "vulnerability:CVE-2018-15473",
+      "type": "vulnerability",
+      "label": "CVE-2018-15473"
+    },
+    {
+      "id": "vulnerability:CVE-2018-7600",
+      "type": "vulnerability",
+      "label": "CVE-2018-7600"
+    },
+    {
+      "id": "vulnerability:CVE-2019-0708",
+      "type": "vulnerability",
+      "label": "CVE-2019-0708"
+    },
+    {
+      "id": "vulnerability:CVE-2019-11510",
+      "type": "vulnerability",
+      "label": "CVE-2019-11510"
+    },
+    {
+      "id": "vulnerability:CVE-2020-1472",
+      "type": "vulnerability",
+      "label": "CVE-2020-1472"
+    },
+    {
+      "id": "vulnerability:CVE-2021-22205",
+      "type": "vulnerability",
+      "label": "CVE-2021-22205"
+    },
+    {
+      "id": "vulnerability:CVE-2021-26855",
+      "type": "vulnerability",
+      "label": "CVE-2021-26855"
+    },
+    {
+      "id": "vulnerability:CVE-2021-3156",
+      "type": "vulnerability",
+      "label": "CVE-2021-3156"
+    },
+    {
+      "id": "vulnerability:CVE-2021-34527",
+      "type": "vulnerability",
+      "label": "CVE-2021-34527"
+    },
+    {
+      "id": "vulnerability:CVE-2021-4034",
+      "type": "vulnerability",
+      "label": "CVE-2021-4034"
+    },
+    {
+      "id": "vulnerability:CVE-2021-41773",
+      "type": "vulnerability",
+      "label": "CVE-2021-41773"
+    },
+    {
+      "id": "vulnerability:CVE-2021-43798",
+      "type": "vulnerability",
+      "label": "CVE-2021-43798"
+    },
+    {
+      "id": "vulnerability:CVE-2021-44228",
+      "type": "vulnerability",
+      "label": "CVE-2021-44228"
+    },
+    {
+      "id": "vulnerability:CVE-2022-0847",
+      "type": "vulnerability",
+      "label": "CVE-2022-0847"
+    },
+    {
+      "id": "vulnerability:CVE-2022-22965",
+      "type": "vulnerability",
+      "label": "CVE-2022-22965"
+    },
+    {
+      "id": "vulnerability:CVE-2022-26134",
+      "type": "vulnerability",
+      "label": "CVE-2022-26134"
+    }
+  ],
+  "edges": [
+    {
+      "source": "external:ext-customer",
+      "target": "network:INTERNET",
+      "type": "connected_to_external_network"
+    },
+    {
+      "source": "external:ext-employee",
+      "target": "network:INTERNET",
+      "type": "connected_to_external_network"
+    },
+    {
+      "source": "external:ext-partner",
+      "target": "network:INTERNET",
+      "type": "connected_to_external_network"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H01",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H01",
+      "target": "process:H01",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H01",
+      "target": "service:H01:http",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H01",
+      "target": "service:H01:https",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H01",
+      "target": "datastore:H01:catalogue",
+      "type": "stores_data"
+    },
+    {
+      "source": "process:H01",
+      "target": "datastore:H01:orders-cache",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H01",
+      "target": "account:H01:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H01",
+      "target": "vulnerability:CVE-2021-41773",
+      "type": "has_vulnerability",
+      "affected_service": "https"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H02",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H02",
+      "target": "process:H02",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H02",
+      "target": "service:H02:dns",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H02",
+      "target": "datastore:H02:zone-files",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H02",
+      "target": "account:H02:1",
+      "type": "has_account"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H03",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H03",
+      "target": "process:H03",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H03",
+      "target": "service:H03:smtp",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H03",
+      "target": "service:H03:https",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H03",
+      "target": "datastore:H03:mailboxes",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H03",
+      "target": "account:H03:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H03",
+      "target": "vulnerability:CVE-2021-26855",
+      "type": "has_vulnerability",
+      "affected_service": "https"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H04",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H04",
+      "target": "process:H04",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H04",
+      "target": "service:H04:https",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H04",
+      "target": "datastore:H04:vpn-credentials",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H04",
+      "target": "account:H04:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H04",
+      "target": "vulnerability:CVE-2019-11510",
+      "type": "has_vulnerability",
+      "affected_service": "https"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H05",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H05",
+      "target": "process:H05",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H05",
+      "target": "service:H05:ftp",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H05",
+      "target": "datastore:H05:partner-files",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H05",
+      "target": "account:H05:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H05",
+      "target": "vulnerability:CVE-2011-2523",
+      "type": "has_vulnerability",
+      "affected_service": "ftp"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H06",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H06",
+      "target": "process:H06",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H06",
+      "target": "service:H06:http",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "host:H06",
+      "target": "account:H06:1",
+      "type": "has_account"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H07",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H07",
+      "target": "process:H07",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H07",
+      "target": "service:H07:smb",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H07",
+      "target": "datastore:H07:user-files",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H07",
+      "target": "account:H07:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H07",
+      "target": "vulnerability:CVE-2017-0144",
+      "type": "has_vulnerability",
+      "affected_service": "smb"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H08",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H08",
+      "target": "process:H08",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H08",
+      "target": "service:H08:rdp",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H08",
+      "target": "datastore:H08:user-files",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H08",
+      "target": "account:H08:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H08",
+      "target": "vulnerability:CVE-2019-0708",
+      "type": "has_vulnerability",
+      "affected_service": "rdp"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H09",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H09",
+      "target": "process:H09",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H09",
+      "target": "local_component:H09:polkit",
+      "type": "uses_local_component"
+    },
+    {
+      "source": "process:H09",
+      "target": "datastore:H09:user-files",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H09",
+      "target": "account:H09:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H09",
+      "target": "vulnerability:CVE-2021-4034",
+      "type": "has_vulnerability",
+      "affected_service": "polkit"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H10",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H10",
+      "target": "process:H10",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H10",
+      "target": "service:H10:spooler",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H10",
+      "target": "datastore:H10:user-files",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H10",
+      "target": "account:H10:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H10",
+      "target": "vulnerability:CVE-2021-34527",
+      "type": "has_vulnerability",
+      "affected_service": "spooler"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H11",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H11",
+      "target": "process:H11",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H11",
+      "target": "local_component:H11:sudo",
+      "type": "uses_local_component"
+    },
+    {
+      "source": "process:H11",
+      "target": "service:H11:ssh",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H11",
+      "target": "datastore:H11:user-files",
+      "type": "stores_data"
+    },
+    {
+      "source": "process:H11",
+      "target": "datastore:H11:domain-admin-credentials-cached",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H11",
+      "target": "account:H11:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H11",
+      "target": "vulnerability:CVE-2021-3156",
+      "type": "has_vulnerability",
+      "affected_service": "sudo"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H12",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H12",
+      "target": "process:H12",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H12",
+      "target": "service:H12:http",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H12",
+      "target": "datastore:H12:user-files",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H12",
+      "target": "account:H12:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H12",
+      "target": "misconfiguration:MC1",
+      "type": "has_misconfiguration"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H13",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H13",
+      "target": "process:H13",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H13",
+      "target": "service:H13:ldap",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H13",
+      "target": "service:H13:smb",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H13",
+      "target": "service:H13:netlogon",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H13",
+      "target": "datastore:H13:ad-database",
+      "type": "stores_data"
+    },
+    {
+      "source": "process:H13",
+      "target": "datastore:H13:password-hashes",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H13",
+      "target": "account:H13:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H13",
+      "target": "vulnerability:CVE-2020-1472",
+      "type": "has_vulnerability",
+      "affected_service": "netlogon"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H14",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H14",
+      "target": "process:H14",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H14",
+      "target": "service:H14:smb",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H14",
+      "target": "datastore:H14:shared-documents",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H14",
+      "target": "account:H14:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H14",
+      "target": "vulnerability:CVE-2017-7494",
+      "type": "has_vulnerability",
+      "affected_service": "smb"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H15",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H15",
+      "target": "process:H15",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H15",
+      "target": "service:H15:http",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H15",
+      "target": "datastore:H15:internal-docs",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H15",
+      "target": "account:H15:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H15",
+      "target": "vulnerability:CVE-2022-26134",
+      "type": "has_vulnerability",
+      "affected_service": "http"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H16",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H16",
+      "target": "process:H16",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H16",
+      "target": "service:H16:https",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H16",
+      "target": "service:H16:ssh",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H16",
+      "target": "datastore:H16:source-code",
+      "type": "stores_data"
+    },
+    {
+      "source": "process:H16",
+      "target": "datastore:H16:deploy-keys",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H16",
+      "target": "account:H16:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H16",
+      "target": "vulnerability:CVE-2021-22205",
+      "type": "has_vulnerability",
+      "affected_service": "https"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H17",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H17",
+      "target": "process:H17",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H17",
+      "target": "service:H17:http",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H17",
+      "target": "datastore:H17:session-data",
+      "type": "stores_data"
+    },
+    {
+      "source": "process:H17",
+      "target": "datastore:H17:db-credentials",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H17",
+      "target": "account:H17:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H17",
+      "target": "vulnerability:CVE-2017-5638",
+      "type": "has_vulnerability",
+      "affected_service": "http"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H18",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H18",
+      "target": "process:H18",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H18",
+      "target": "service:H18:ssh",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H18",
+      "target": "local_component:H18:kernel",
+      "type": "uses_local_component"
+    },
+    {
+      "source": "process:H18",
+      "target": "datastore:H18:db-backups",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H18",
+      "target": "account:H18:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H18",
+      "target": "vulnerability:CVE-2022-0847",
+      "type": "has_vulnerability",
+      "affected_service": "kernel"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H19",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H19",
+      "target": "process:H19",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H19",
+      "target": "service:H19:logstash",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H19",
+      "target": "datastore:H19:audit-logs",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H19",
+      "target": "account:H19:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H19",
+      "target": "vulnerability:CVE-2021-44228",
+      "type": "has_vulnerability",
+      "affected_service": "logstash"
+    },
+    {
+      "source": "zone:db-zone",
+      "target": "host:H20",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H20",
+      "target": "process:H20",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H20",
+      "target": "service:H20:mysql",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H20",
+      "target": "local_component:H20:kernel",
+      "type": "uses_local_component"
+    },
+    {
+      "source": "process:H20",
+      "target": "datastore:H20:customer-pii",
+      "type": "stores_data"
+    },
+    {
+      "source": "process:H20",
+      "target": "datastore:H20:payment-tokens",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H20",
+      "target": "account:H20:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H20",
+      "target": "vulnerability:CVE-2012-2122",
+      "type": "has_vulnerability",
+      "affected_service": "mysql"
+    },
+    {
+      "source": "host:H20",
+      "target": "vulnerability:CVE-2016-5195",
+      "type": "has_vulnerability",
+      "affected_service": "kernel"
+    },
+    {
+      "source": "zone:db-zone",
+      "target": "host:H21",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H21",
+      "target": "process:H21",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H21",
+      "target": "service:H21:postgres",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H21",
+      "target": "local_component:H21:polkit",
+      "type": "uses_local_component"
+    },
+    {
+      "source": "process:H21",
+      "target": "datastore:H21:ledger",
+      "type": "stores_data"
+    },
+    {
+      "source": "process:H21",
+      "target": "datastore:H21:payroll",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H21",
+      "target": "account:H21:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H21",
+      "target": "vulnerability:CVE-2021-4034",
+      "type": "has_vulnerability",
+      "affected_service": "polkit"
+    },
+    {
+      "source": "zone:db-zone",
+      "target": "host:H22",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H22",
+      "target": "process:H22",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H22",
+      "target": "service:H22:postgres",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H22",
+      "target": "datastore:H22:hr-records",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H22",
+      "target": "account:H22:1",
+      "type": "has_account"
+    },
+    {
+      "source": "zone:dev-lan",
+      "target": "host:H23",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H23",
+      "target": "process:H23",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H23",
+      "target": "service:H23:http",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H23",
+      "target": "datastore:H23:source-checkouts",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H23",
+      "target": "account:H23:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H23",
+      "target": "vulnerability:CVE-2022-22965",
+      "type": "has_vulnerability",
+      "affected_service": "http"
+    },
+    {
+      "source": "zone:dev-lan",
+      "target": "host:H24",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H24",
+      "target": "process:H24",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H24",
+      "target": "service:H24:http",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H24",
+      "target": "datastore:H24:test-data",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H24",
+      "target": "account:H24:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H24",
+      "target": "vulnerability:CVE-2018-7600",
+      "type": "has_vulnerability",
+      "affected_service": "http"
+    },
+    {
+      "source": "zone:dev-lan",
+      "target": "host:H25",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H25",
+      "target": "process:H25",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H25",
+      "target": "local_component:H25:sudo",
+      "type": "uses_local_component"
+    },
+    {
+      "source": "process:H25",
+      "target": "service:H25:ssh",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H25",
+      "target": "datastore:H25:deploy-keys",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H25",
+      "target": "account:H25:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H25",
+      "target": "vulnerability:CVE-2021-3156",
+      "type": "has_vulnerability",
+      "affected_service": "sudo"
+    },
+    {
+      "source": "zone:mgmt",
+      "target": "host:H26",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H26",
+      "target": "process:H26",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H26",
+      "target": "service:H26:ssh",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H26",
+      "target": "datastore:H26:ssh-keys",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H26",
+      "target": "account:H26:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H26",
+      "target": "misconfiguration:MC2",
+      "type": "has_misconfiguration"
+    },
+    {
+      "source": "host:H26",
+      "target": "vulnerability:CVE-2018-15473",
+      "type": "has_vulnerability",
+      "affected_service": "ssh"
+    },
+    {
+      "source": "zone:mgmt",
+      "target": "host:H27",
+      "type": "contains_host"
+    },
+    {
+      "source": "host:H27",
+      "target": "process:H27",
+      "type": "hosts_process"
+    },
+    {
+      "source": "process:H27",
+      "target": "service:H27:http",
+      "type": "exposes_network_service"
+    },
+    {
+      "source": "process:H27",
+      "target": "datastore:H27:dashboards",
+      "type": "stores_data"
+    },
+    {
+      "source": "host:H27",
+      "target": "account:H27:1",
+      "type": "has_account"
+    },
+    {
+      "source": "host:H27",
+      "target": "vulnerability:CVE-2021-43798",
+      "type": "has_vulnerability",
+      "affected_service": "http"
+    },
+    {
+      "source": "host:H01",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW07"
+    },
+    {
+      "source": "host:H01",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 3306,
+      "rule_id": "FW10"
+    },
+    {
+      "source": "host:H03",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW08"
+    },
+    {
+      "source": "host:H03",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW08"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H04",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW11"
+    },
+    {
+      "source": "host:H06",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW09"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H26",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H07",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H07",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H07",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H26",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H08",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H08",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H08",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H26",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H09",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H09",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H09",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H26",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H10",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H10",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H10",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H26",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H11",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H11",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW13"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 389,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8080,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 8090,
+      "rule_id": "FW12"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H26",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H12",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW15"
+    },
+    {
+      "source": "host:H12",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H12",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW14"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW28"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW28"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW28"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW28"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW28"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW28"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 5044,
+      "rule_id": "FW19"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 3000,
+      "rule_id": "FW20"
+    },
+    {
+      "source": "host:H14",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 5044,
+      "rule_id": "FW19"
+    },
+    {
+      "source": "host:H14",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 3000,
+      "rule_id": "FW20"
+    },
+    {
+      "source": "host:H15",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 5044,
+      "rule_id": "FW19"
+    },
+    {
+      "source": "host:H15",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 3000,
+      "rule_id": "FW20"
+    },
+    {
+      "source": "host:H16",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 5044,
+      "rule_id": "FW19"
+    },
+    {
+      "source": "host:H16",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 3000,
+      "rule_id": "FW20"
+    },
+    {
+      "source": "host:H17",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 5044,
+      "rule_id": "FW19"
+    },
+    {
+      "source": "host:H17",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 3306,
+      "rule_id": "FW16"
+    },
+    {
+      "source": "host:H17",
+      "target": "host:H21",
+      "type": "firewall_allows",
+      "port": 5432,
+      "rule_id": "FW17"
+    },
+    {
+      "source": "host:H17",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 3000,
+      "rule_id": "FW20"
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 5044,
+      "rule_id": "FW19"
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW18"
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H21",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW18"
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H22",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW18"
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 3000,
+      "rule_id": "FW20"
+    },
+    {
+      "source": "host:H19",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 5044,
+      "rule_id": "FW19"
+    },
+    {
+      "source": "host:H19",
+      "target": "host:H27",
+      "type": "firewall_allows",
+      "port": 3000,
+      "rule_id": "FW20"
+    },
+    {
+      "source": "host:H23",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H23",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H23",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H23",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H23",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H23",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H23",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW21"
+    },
+    {
+      "source": "host:H23",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW21"
+    },
+    {
+      "source": "host:H23",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW23"
+    },
+    {
+      "source": "host:H23",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW23"
+    },
+    {
+      "source": "host:H24",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H24",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H24",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H24",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H24",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H24",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H24",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW21"
+    },
+    {
+      "source": "host:H24",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW21"
+    },
+    {
+      "source": "host:H24",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW23"
+    },
+    {
+      "source": "host:H24",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW23"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW22"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW21"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW21"
+    },
+    {
+      "source": "host:H25",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW23"
+    },
+    {
+      "source": "host:H25",
+      "target": "network:INTERNET",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW23"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 3306,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 5432,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H21",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H21",
+      "type": "firewall_allows",
+      "port": 3306,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H21",
+      "type": "firewall_allows",
+      "port": 5432,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H22",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H22",
+      "type": "firewall_allows",
+      "port": 3306,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H22",
+      "type": "firewall_allows",
+      "port": 5432,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H23",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW27"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H24",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW27"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H25",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW27"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H07",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H08",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H09",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H10",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H11",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 445,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H12",
+      "type": "firewall_allows",
+      "port": 3389,
+      "rule_id": "FW26"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H13",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H14",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H15",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H16",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H17",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H18",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H19",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW24"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 3306,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H20",
+      "type": "firewall_allows",
+      "port": 5432,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H21",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H21",
+      "type": "firewall_allows",
+      "port": 3306,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H21",
+      "type": "firewall_allows",
+      "port": 5432,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H22",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H22",
+      "type": "firewall_allows",
+      "port": 3306,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H22",
+      "type": "firewall_allows",
+      "port": 5432,
+      "rule_id": "FW25"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H23",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW27"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H24",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW27"
+    },
+    {
+      "source": "host:H27",
+      "target": "host:H25",
+      "type": "firewall_allows",
+      "port": 22,
+      "rule_id": "FW27"
+    },
+    {
+      "source": "network:INTERNET",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW01"
+    },
+    {
+      "source": "network:INTERNET",
+      "target": "host:H01",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW01"
+    },
+    {
+      "source": "network:INTERNET",
+      "target": "host:H02",
+      "type": "firewall_allows",
+      "port": 53,
+      "rule_id": "FW04"
+    },
+    {
+      "source": "network:INTERNET",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 25,
+      "rule_id": "FW02"
+    },
+    {
+      "source": "network:INTERNET",
+      "target": "host:H03",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW02"
+    },
+    {
+      "source": "network:INTERNET",
+      "target": "host:H04",
+      "type": "firewall_allows",
+      "port": 443,
+      "rule_id": "FW03"
+    },
+    {
+      "source": "network:INTERNET",
+      "target": "host:H05",
+      "type": "firewall_allows",
+      "port": 21,
+      "rule_id": "FW05"
+    },
+    {
+      "source": "network:INTERNET",
+      "target": "host:H06",
+      "type": "firewall_allows",
+      "port": 80,
+      "rule_id": "FW06"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H18",
+      "type": "trust_relation",
+      "trust_id": "T1",
+      "trust_type": "ssh-key",
+      "grants": "user",
+      "requires": null
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H20",
+      "type": "trust_relation",
+      "trust_id": "T2",
+      "trust_type": "ssh-key",
+      "grants": "user",
+      "requires": null
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H21",
+      "type": "trust_relation",
+      "trust_id": "T3",
+      "trust_type": "backup-agent-credentials",
+      "grants": "user",
+      "requires": null
+    },
+    {
+      "source": "host:H16",
+      "target": "host:H17",
+      "type": "trust_relation",
+      "trust_id": "T4",
+      "trust_type": "ci-deploy-key",
+      "grants": "user",
+      "requires": null
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H16",
+      "type": "trust_relation",
+      "trust_id": "T5",
+      "trust_type": "runner-token",
+      "grants": "user",
+      "requires": null
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H13",
+      "type": "trust_relation",
+      "trust_id": "T6",
+      "trust_type": "cached-domain-admin-credentials",
+      "grants": "root",
+      "requires": "root on source"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H14",
+      "type": "trust_relation",
+      "trust_id": "T7",
+      "trust_type": "domain-admin",
+      "grants": "root",
+      "requires": "root on source"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H26",
+      "type": "trust_relation",
+      "trust_id": "T8",
+      "trust_type": "domain-admin",
+      "grants": "root",
+      "requires": "root on source"
+    },
+    {
+      "source": "host:H17",
+      "target": "host:H20",
+      "type": "trust_relation",
+      "trust_id": "T9",
+      "trust_type": "db-credentials-in-config",
+      "grants": "user",
+      "requires": "user on source"
+    },
+    {
+      "source": "external:ext-customer",
+      "target": "process:H01",
+      "type": "data_flow",
+      "flow_id": "F1",
+      "protocol": "HTTPS",
+      "data": "orders"
+    },
+    {
+      "source": "process:H01",
+      "target": "process:H17",
+      "type": "data_flow",
+      "flow_id": "F2",
+      "protocol": "HTTP",
+      "data": "order-requests"
+    },
+    {
+      "source": "process:H17",
+      "target": "process:H20",
+      "type": "data_flow",
+      "flow_id": "F3",
+      "protocol": "MySQL",
+      "data": "customer-records"
+    },
+    {
+      "source": "process:H17",
+      "target": "process:H21",
+      "type": "data_flow",
+      "flow_id": "F4",
+      "protocol": "PostgreSQL",
+      "data": "invoices"
+    },
+    {
+      "source": "process:H18",
+      "target": "process:H20",
+      "type": "data_flow",
+      "flow_id": "F5",
+      "protocol": "SSH",
+      "data": "db-backup"
+    },
+    {
+      "source": "process:H18",
+      "target": "process:H21",
+      "type": "data_flow",
+      "flow_id": "F6",
+      "protocol": "SSH",
+      "data": "db-backup"
+    },
+    {
+      "source": "process:H18",
+      "target": "process:H22",
+      "type": "data_flow",
+      "flow_id": "F7",
+      "protocol": "SSH",
+      "data": "db-backup"
+    },
+    {
+      "source": "external:ext-partner",
+      "target": "process:H05",
+      "type": "data_flow",
+      "flow_id": "F8",
+      "protocol": "FTP",
+      "data": "partner-files"
+    },
+    {
+      "source": "external:ext-employee",
+      "target": "process:H04",
+      "type": "data_flow",
+      "flow_id": "F9",
+      "protocol": "HTTPS",
+      "data": "vpn-session"
+    },
+    {
+      "source": "process:H19",
+      "target": "process:H27",
+      "type": "data_flow",
+      "flow_id": "F10",
+      "protocol": "HTTP",
+      "data": "metrics"
+    }
+  ]
+}

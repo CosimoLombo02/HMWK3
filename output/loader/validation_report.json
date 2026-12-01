@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "input_file": "/home/cosim/lab_ml/SG/HMWK3/data/network.json",
+  "script_version": "2.0.0",
+  "errors": [],
+  "warnings": [
+    "network.firewall_rules: the input contains only explicit allow rules; unmatched source/destination/port tuples are treated as denied (implicit deny assumption)",
+    "network.firewall_rules: wildcard selectors in the internet zone are represented by a synthetic INTERNET network endpoint",
+    "network.data_flows: external entities inferred from ext-* endpoints: ext-customer, ext-employee, ext-partner",
+    "network.data_flows: firewall permits the expected protocol port for F5, F6, F7, but the destination service is not declared/matched in the host inventory; verify the inventory."
+  ],
+  "errors_count": 0,
+  "warnings_count": 4
+}

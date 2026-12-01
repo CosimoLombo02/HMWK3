@@ -1,0 +1,147 @@
+digraph Level1_DFD {
+  graph [rankdir=LR, splines=polyline, nodesep=0.38, ranksep=0.75, pad=0.30, bgcolor="white", fontname="Helvetica", fontsize=14, labelloc="t", label="ACME Retail Ltd — Level-1 Data Flow Diagram\nProcesses are modeled at host-role level; see legend for edge semantics."];
+  node [fontname="Helvetica", fontsize=9, margin="0.13,0.09"];
+  edge [fontname="Helvetica", fontsize=8, arrowsize=0.75];
+  subgraph "cluster_zone_internet" {
+    label="TRUST BOUNDARY: internet (untrusted)";
+    color="#FCE8E6"; style="dashed,rounded"; penwidth=2;
+    fontname="Helvetica-Bold"; fontsize=11; labelloc="t"; margin=18;
+    "ext_ext-customer" [shape=box, style="rounded,filled", fillcolor="#FFFDFC", color="#A61C00", penwidth=1.5, label="Customer\n(ext-customer)", tooltip="External entity: ext-customer"];
+    "ext_ext-employee" [shape=box, style="rounded,filled", fillcolor="#FFFDFC", color="#A61C00", penwidth=1.5, label="Employee\n(ext-employee)", tooltip="External entity: ext-employee"];
+    "ext_ext-partner" [shape=box, style="rounded,filled", fillcolor="#FFFDFC", color="#A61C00", penwidth=1.5, label="Partner\n(ext-partner)", tooltip="External entity: ext-partner"];
+  }
+  subgraph "cluster_zone_dmz" {
+    label="TRUST BOUNDARY: dmz (untrusted)";
+    color="#FFF2CC"; style="dashed,rounded"; penwidth=2;
+    fontname="Helvetica-Bold"; fontsize=11; labelloc="t"; margin=18;
+    "p_H01" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H01 · web-shop\nPublic e-commerce front end\nServices: HTTP 80, HTTPS 443", tooltip="DFD process hosted on H01: Public e-commerce front end"];
+    "ds_H01_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="catalogue", tooltip="Data store hosted on H01"];
+    "p_H01" -> "ds_H01_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "ds_H01_2" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="orders-cache", tooltip="Data store hosted on H01"];
+    "p_H01" -> "ds_H01_2" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H02" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H02 · dns\nPublic DNS\nServices: DNS 53", tooltip="DFD process hosted on H02: Public DNS"];
+    "ds_H02_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="zone-files", tooltip="Data store hosted on H02"];
+    "p_H02" -> "ds_H02_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H03" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H03 · mail-gw\nMail gateway\nServices: SMTP 25, HTTPS 443", tooltip="DFD process hosted on H03: Mail gateway"];
+    "ds_H03_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="mailboxes", tooltip="Data store hosted on H03"];
+    "p_H03" -> "ds_H03_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H04" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H04 · vpn-gw\nRemote-access VPN\nServices: HTTPS 443", tooltip="DFD process hosted on H04: Remote-access VPN"];
+    "ds_H04_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="vpn-credentials", tooltip="Data store hosted on H04"];
+    "p_H04" -> "ds_H04_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H05" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H05 · ftp-partners\nPartner file exchange\nServices: FTP 21", tooltip="DFD process hosted on H05: Partner file exchange"];
+    "ds_H05_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="partner-files", tooltip="Data store hosted on H05"];
+    "p_H05" -> "ds_H05_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H06" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H06 · reverse-proxy\nReverse proxy for intranet apps\nServices: HTTP 80", tooltip="DFD process hosted on H06: Reverse proxy for intranet apps"];
+  }
+  subgraph "cluster_zone_corp-lan" {
+    label="TRUST BOUNDARY: corp-lan (trusted)";
+    color="#E2F0D9"; style="dashed,rounded"; penwidth=2;
+    fontname="Helvetica-Bold"; fontsize=11; labelloc="t"; margin=18;
+    "p_H07" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H07 · ws-reception\nCorporate endpoint\nServices: SMB 445", tooltip="DFD process hosted on H07: Corporate endpoint"];
+    "ds_H07_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="user-files", tooltip="Data store hosted on H07"];
+    "p_H07" -> "ds_H07_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H08" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H08 · ws-finance\nCorporate endpoint\nServices: RDP 3389", tooltip="DFD process hosted on H08: Corporate endpoint"];
+    "ds_H08_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="user-files", tooltip="Data store hosted on H08"];
+    "p_H08" -> "ds_H08_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H09" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H09 · ws-engineer\nCorporate endpoint\nServices: none declared\nLocal-only components: polkit", tooltip="DFD process hosted on H09: Corporate endpoint"];
+    "ds_H09_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="user-files", tooltip="Data store hosted on H09"];
+    "p_H09" -> "ds_H09_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H10" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H10 · ws-hr\nCorporate endpoint\nServices: SPOOLER 445", tooltip="DFD process hosted on H10: Corporate endpoint"];
+    "ds_H10_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="user-files", tooltip="Data store hosted on H10"];
+    "p_H10" -> "ds_H10_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H11" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H11 · ws-admin\nCorporate endpoint\nServices: SSH 22\nLocal-only components: sudo", tooltip="DFD process hosted on H11: Corporate endpoint"];
+    "ds_H11_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="user-files", tooltip="Data store hosted on H11"];
+    "p_H11" -> "ds_H11_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "ds_H11_2" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="domain-admin-credentials-cached", tooltip="Data store hosted on H11"];
+    "p_H11" -> "ds_H11_2" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H12" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H12 · printer-floor2\nCorporate endpoint\nServices: HTTP 80", tooltip="DFD process hosted on H12: Corporate endpoint"];
+    "ds_H12_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="user-files", tooltip="Data store hosted on H12"];
+    "p_H12" -> "ds_H12_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+  }
+  subgraph "cluster_zone_server-lan" {
+    label="TRUST BOUNDARY: server-lan (trusted)";
+    color="#DDEBF7"; style="dashed,rounded"; penwidth=2;
+    fontname="Helvetica-Bold"; fontsize=11; labelloc="t"; margin=18;
+    "p_H13" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H13 · dc01\nDomain controller\nServices: LDAP 389, SMB 445, NETLOGON 445", tooltip="DFD process hosted on H13: Domain controller"];
+    "ds_H13_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="ad-database", tooltip="Data store hosted on H13"];
+    "p_H13" -> "ds_H13_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "ds_H13_2" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="password-hashes", tooltip="Data store hosted on H13"];
+    "p_H13" -> "ds_H13_2" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H14" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H14 · fileserver\nFile server\nServices: SMB 445", tooltip="DFD process hosted on H14: File server"];
+    "ds_H14_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="shared-documents", tooltip="Data store hosted on H14"];
+    "p_H14" -> "ds_H14_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H15" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H15 · wiki\nIntranet wiki\nServices: HTTP 8090", tooltip="DFD process hosted on H15: Intranet wiki"];
+    "ds_H15_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="internal-docs", tooltip="Data store hosted on H15"];
+    "p_H15" -> "ds_H15_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H16" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H16 · gitlab\nSource code and CI\nServices: HTTPS 443, SSH 22", tooltip="DFD process hosted on H16: Source code and CI"];
+    "ds_H16_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="source-code", tooltip="Data store hosted on H16"];
+    "p_H16" -> "ds_H16_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "ds_H16_2" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="deploy-keys", tooltip="Data store hosted on H16"];
+    "p_H16" -> "ds_H16_2" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H17" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H17 · app-server\nBusiness application backend\nServices: HTTP 8080", tooltip="DFD process hosted on H17: Business application backend"];
+    "ds_H17_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="session-data", tooltip="Data store hosted on H17"];
+    "p_H17" -> "ds_H17_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "ds_H17_2" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="db-credentials", tooltip="Data store hosted on H17"];
+    "p_H17" -> "ds_H17_2" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H18" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H18 · backup\nBackup server\nServices: SSH 22\nLocal-only components: kernel", tooltip="DFD process hosted on H18: Backup server"];
+    "ds_H18_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="db-backups", tooltip="Data store hosted on H18"];
+    "p_H18" -> "ds_H18_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H19" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H19 · log-server\nCentral logging\nServices: LOGSTASH 5044", tooltip="DFD process hosted on H19: Central logging"];
+    "ds_H19_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="audit-logs", tooltip="Data store hosted on H19"];
+    "p_H19" -> "ds_H19_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+  }
+  subgraph "cluster_zone_dev-lan" {
+    label="TRUST BOUNDARY: dev-lan (trusted)";
+    color="#FCE4D6"; style="dashed,rounded"; penwidth=2;
+    fontname="Helvetica-Bold"; fontsize=11; labelloc="t"; margin=18;
+    "p_H23" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H23 · dev-ws1\nDeveloper workstation\nServices: HTTP 8080", tooltip="DFD process hosted on H23: Developer workstation"];
+    "ds_H23_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="source-checkouts", tooltip="Data store hosted on H23"];
+    "p_H23" -> "ds_H23_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H24" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H24 · test-cms\nTest CMS\nServices: HTTP 80", tooltip="DFD process hosted on H24: Test CMS"];
+    "ds_H24_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="test-data", tooltip="Data store hosted on H24"];
+    "p_H24" -> "ds_H24_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H25" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H25 · ci-runner\nCI runner\nServices: SSH 22\nLocal-only components: sudo", tooltip="DFD process hosted on H25: CI runner"];
+    "ds_H25_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="deploy-keys", tooltip="Data store hosted on H25"];
+    "p_H25" -> "ds_H25_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+  }
+  subgraph "cluster_zone_db-zone" {
+    label="TRUST BOUNDARY: db-zone (trusted)";
+    color="#E4DFEC"; style="dashed,rounded"; penwidth=2;
+    fontname="Helvetica-Bold"; fontsize=11; labelloc="t"; margin=18;
+    "p_H20" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H20 · db-customers\nCustomer database\nServices: MYSQL 3306\nLocal-only components: kernel", tooltip="DFD process hosted on H20: Customer database"];
+    "ds_H20_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="customer-pii", tooltip="Data store hosted on H20"];
+    "p_H20" -> "ds_H20_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "ds_H20_2" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="payment-tokens", tooltip="Data store hosted on H20"];
+    "p_H20" -> "ds_H20_2" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H21" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H21 · db-finance\nFinance database\nServices: POSTGRES 5432\nLocal-only components: polkit", tooltip="DFD process hosted on H21: Finance database"];
+    "ds_H21_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="ledger", tooltip="Data store hosted on H21"];
+    "p_H21" -> "ds_H21_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "ds_H21_2" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="payroll", tooltip="Data store hosted on H21"];
+    "p_H21" -> "ds_H21_2" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H22" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H22 · db-hr\nHR database (fully patched)\nServices: POSTGRES 5432", tooltip="DFD process hosted on H22: HR database (fully patched)"];
+    "ds_H22_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="hr-records", tooltip="Data store hosted on H22"];
+    "p_H22" -> "ds_H22_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+  }
+  subgraph "cluster_zone_mgmt" {
+    label="TRUST BOUNDARY: mgmt (trusted)";
+    color="#EDEDED"; style="dashed,rounded"; penwidth=2;
+    fontname="Helvetica-Bold"; fontsize=11; labelloc="t"; margin=18;
+    "p_H26" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H26 · jump-host\nAdministrative jump host\nServices: SSH 22", tooltip="DFD process hosted on H26: Administrative jump host"];
+    "ds_H26_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="ssh-keys", tooltip="Data store hosted on H26"];
+    "p_H26" -> "ds_H26_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+    "p_H27" [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#3F536B", penwidth=1.35, label="H27 · monitoring\nMonitoring\nServices: HTTP 3000", tooltip="DFD process hosted on H27: Monitoring"];
+    "ds_H27_1" [shape=cylinder, style="filled", fillcolor="#F7FAFC", color="#667085", label="dashboards", tooltip="Data store hosted on H27"];
+    "p_H27" -> "ds_H27_1" [style=dotted, arrowhead=none, color="#98A2B3", penwidth=1.0];
+  }
+  "ext_ext-customer" -> "p_H01" [color="#344054", penwidth=1.45, label="F1 · HTTPS\norders", fontcolor="#344054", fontsize=8];
+  "p_H01" -> "p_H17" [color="#344054", penwidth=1.45, label="F2 · HTTP\norder-requests", fontcolor="#344054", fontsize=8];
+  "p_H17" -> "p_H20" [color="#344054", penwidth=1.45, label="F3 · MySQL\ncustomer-records", fontcolor="#344054", fontsize=8];
+  "p_H17" -> "p_H21" [color="#344054", penwidth=1.45, label="F4 · PostgreSQL\ninvoices", fontcolor="#344054", fontsize=8];
+  "p_H18" -> "p_H20" [color="#344054", penwidth=1.45, label="F5 · SSH\ndb-backup", fontcolor="#344054", fontsize=8];
+  "p_H18" -> "p_H21" [color="#344054", penwidth=1.45, label="F6 · SSH\ndb-backup", fontcolor="#344054", fontsize=8];
+  "p_H18" -> "p_H22" [color="#344054", penwidth=1.45, label="F7 · SSH\ndb-backup", fontcolor="#344054", fontsize=8];
+  "ext_ext-partner" -> "p_H05" [color="#344054", penwidth=1.45, label="F8 · FTP\npartner-files", fontcolor="#344054", fontsize=8];
+  "ext_ext-employee" -> "p_H04" [color="#344054", penwidth=1.45, label="F9 · HTTPS\nvpn-session", fontcolor="#344054", fontsize=8];
+  "p_H19" -> "p_H27" [color="#344054", penwidth=1.45, label="F10 · HTTP\nmetrics", fontcolor="#344054", fontsize=8];
+  "dfd_legend" [shape=note, style=filled, fillcolor="#FFFFF0", color="#A0A0A0", fontsize=8, label="Legend\nEllipse: process (host role)\nCylinder: data store\nBox: external entity\nDashed cluster: trust boundary\nSolid arrow: declared data flow\nDotted line: data-store association\nTrust relations: separate typed edges in graph_model.json"];
+}

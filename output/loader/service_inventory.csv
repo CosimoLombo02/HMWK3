@@ -1,0 +1,38 @@
+﻿host_id,host_name,zone,service,product,version,port,component_type
+H01,web-shop,dmz,http,Apache httpd,2.4.49,80,network_service
+H01,web-shop,dmz,https,Apache httpd,2.4.49,443,network_service
+H02,dns,dmz,dns,BIND,9.16.1,53,network_service
+H03,mail-gw,dmz,smtp,Microsoft Exchange Server,2016 CU18,25,network_service
+H03,mail-gw,dmz,https,Microsoft Exchange Server,2016 CU18,443,network_service
+H04,vpn-gw,dmz,https,Pulse Connect Secure,9.0R3,443,network_service
+H05,ftp-partners,dmz,ftp,vsftpd,2.3.4,21,network_service
+H06,reverse-proxy,dmz,http,nginx,1.22.1,80,network_service
+H07,ws-reception,corp-lan,smb,SMBv1,1.0,445,network_service
+H08,ws-finance,corp-lan,rdp,Microsoft RDP,6.1,3389,network_service
+H09,ws-engineer,corp-lan,polkit,polkit,0.105,LOCAL_ONLY,local_component
+H10,ws-hr,corp-lan,spooler,Print Spooler,10.0.18363,445,network_service
+H11,ws-admin,corp-lan,sudo,sudo,1.8.31,LOCAL_ONLY,local_component
+H11,ws-admin,corp-lan,ssh,OpenSSH,8.2p1,22,network_service
+H12,printer-floor2,corp-lan,http,Embedded web UI,1.0,80,network_service
+H13,dc01,server-lan,ldap,Active Directory,2016,389,network_service
+H13,dc01,server-lan,smb,Active Directory,2016,445,network_service
+H13,dc01,server-lan,netlogon,Netlogon,2016,445,network_service
+H14,fileserver,server-lan,smb,Samba,4.5.9,445,network_service
+H15,wiki,server-lan,http,Atlassian Confluence,7.18.0,8090,network_service
+H16,gitlab,server-lan,https,GitLab CE,13.9.3,443,network_service
+H16,gitlab,server-lan,ssh,OpenSSH,8.2p1,22,network_service
+H17,app-server,server-lan,http,Apache Struts,2.3.31,8080,network_service
+H18,backup,server-lan,ssh,OpenSSH,8.2p1,22,network_service
+H18,backup,server-lan,kernel,Linux kernel,5.10.0,LOCAL_ONLY,local_component
+H19,log-server,server-lan,logstash,Apache Log4j2 (Logstash),2.14.1,5044,network_service
+H20,db-customers,db-zone,mysql,MySQL,5.5.22,3306,network_service
+H20,db-customers,db-zone,kernel,Linux kernel,3.13,LOCAL_ONLY,local_component
+H21,db-finance,db-zone,postgres,PostgreSQL,12.9,5432,network_service
+H21,db-finance,db-zone,polkit,polkit,0.105,LOCAL_ONLY,local_component
+H22,db-hr,db-zone,postgres,PostgreSQL,15.4,5432,network_service
+H23,dev-ws1,dev-lan,http,Spring Framework on Tomcat,5.3.17,8080,network_service
+H24,test-cms,dev-lan,http,Drupal,8.4.5,80,network_service
+H25,ci-runner,dev-lan,sudo,sudo,1.8.31,LOCAL_ONLY,local_component
+H25,ci-runner,dev-lan,ssh,OpenSSH,8.2p1,22,network_service
+H26,jump-host,mgmt,ssh,OpenSSH,7.7,22,network_service
+H27,monitoring,mgmt,http,Grafana,8.3.0,3000,network_service

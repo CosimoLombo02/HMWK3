@@ -1,0 +1,28 @@
+﻿host_id,host_name,zone,os,role,criticality
+H01,web-shop,dmz,Ubuntu 20.04,Public e-commerce front end,4
+H02,dns,dmz,Debian 11,Public DNS,2
+H03,mail-gw,dmz,Windows Server 2016,Mail gateway,3
+H04,vpn-gw,dmz,Pulse Secure appliance,Remote-access VPN,4
+H05,ftp-partners,dmz,Ubuntu 18.04,Partner file exchange,1
+H06,reverse-proxy,dmz,Debian 11,Reverse proxy for intranet apps,2
+H07,ws-reception,corp-lan,Windows 7,Corporate endpoint,1
+H08,ws-finance,corp-lan,Windows 7,Corporate endpoint,3
+H09,ws-engineer,corp-lan,Ubuntu 20.04,Corporate endpoint,1
+H10,ws-hr,corp-lan,Windows 10 1909,Corporate endpoint,3
+H11,ws-admin,corp-lan,Ubuntu 20.04,Corporate endpoint,4
+H12,printer-floor2,corp-lan,Embedded,Corporate endpoint,1
+H13,dc01,server-lan,Windows Server 2016,Domain controller,5
+H14,fileserver,server-lan,Ubuntu 16.04,File server,3
+H15,wiki,server-lan,Ubuntu 20.04,Intranet wiki,2
+H16,gitlab,server-lan,Ubuntu 20.04,Source code and CI,4
+H17,app-server,server-lan,Ubuntu 18.04,Business application backend,4
+H18,backup,server-lan,Ubuntu 20.04 (kernel 5.10.0),Backup server,4
+H19,log-server,server-lan,Ubuntu 20.04,Central logging,3
+H20,db-customers,db-zone,Ubuntu 14.04 (kernel 3.13),Customer database,5
+H21,db-finance,db-zone,Ubuntu 20.04,Finance database,5
+H22,db-hr,db-zone,Debian 12,HR database (fully patched),3
+H23,dev-ws1,dev-lan,Ubuntu 22.04,Developer workstation,2
+H24,test-cms,dev-lan,Ubuntu 18.04,Test CMS,2
+H25,ci-runner,dev-lan,Ubuntu 20.04,CI runner,3
+H26,jump-host,mgmt,Ubuntu 18.04,Administrative jump host,4
+H27,monitoring,mgmt,Ubuntu 20.04,Monitoring,2

@@ -1,0 +1,11 @@
+﻿flow_id,source,destination,protocol,data,matrix_source,matrix_destination,expected_destination_ports,matching_destination_services,service_inventory_status,firewall_allowed_ports_for_pair,matching_allowed_ports,matching_firewall_rules,status
+F1,ext-customer,H01,HTTPS,orders,INTERNET,H01,443,https,DECLARED,80;443,443,FW01,ALLOWED
+F2,H01,H17,HTTP,order-requests,H01,H17,8080,http,DECLARED,8080,8080,FW07,ALLOWED
+F3,H17,H20,MySQL,customer-records,H17,H20,3306,mysql,DECLARED,3306,3306,FW16,ALLOWED
+F4,H17,H21,PostgreSQL,invoices,H17,H21,5432,postgres,DECLARED,5432,5432,FW17,ALLOWED
+F5,H18,H20,SSH,db-backup,H18,H20,22,,NOT_DECLARED_OR_NOT_MATCHED,22,22,FW18,ALLOWED_SERVICE_UNDECLARED
+F6,H18,H21,SSH,db-backup,H18,H21,22,,NOT_DECLARED_OR_NOT_MATCHED,22,22,FW18,ALLOWED_SERVICE_UNDECLARED
+F7,H18,H22,SSH,db-backup,H18,H22,22,,NOT_DECLARED_OR_NOT_MATCHED,22,22,FW18,ALLOWED_SERVICE_UNDECLARED
+F8,ext-partner,H05,FTP,partner-files,INTERNET,H05,21,ftp,DECLARED,21,21,FW05,ALLOWED
+F9,ext-employee,H04,HTTPS,vpn-session,INTERNET,H04,443,https,DECLARED,443,443,FW03,ALLOWED
+F10,H19,H27,HTTP,metrics,H19,H27,3000,http,DECLARED,3000,3000,FW20,ALLOWED

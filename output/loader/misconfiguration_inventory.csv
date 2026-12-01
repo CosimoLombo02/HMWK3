@@ -1,0 +1,3 @@
+﻿host_id,host_name,zone,misconfiguration_id,description,service,grants
+H12,printer-floor2,corp-lan,MC1,Default administrator credentials on web UI,http,user
+H26,jump-host,mgmt,MC2,"SSH password authentication enabled, no lockout",ssh,user
