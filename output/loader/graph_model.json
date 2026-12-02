@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "script_version": "2.0.0",
+  "script_version": "2.1.0",
   "description": "Typed directed system graph. Firewall permissions, declared business data flows, trust relationships and host/service inventory are represented as different edge/node types.",
   "dfd_process_abstraction": "One logical process per host, named using the host role. Network services and local-only components remain separate inventory nodes.",
   "nodes": [

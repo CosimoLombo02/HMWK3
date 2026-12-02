@@ -1,0 +1,24 @@
+{
+  "generated": true,
+  "visualization_directory": "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations",
+  "generated_png_count": 8,
+  "files": [
+    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/firewall_reachability_matrix.png",
+    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/declared_data_flow_matrix.png",
+    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/transitive_firewall_reachability_matrix.png",
+    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/reachability_context_matrix.png",
+    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/zone_firewall_connectivity.png",
+    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/zone_firewall_topology.png",
+    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/declared_data_flows_graph.png",
+    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/trust_relations_graph.png"
+  ],
+  "warnings": [],
+  "notes": [
+    "PNG visualizations are presentation artifacts; the CSV matrices remain the machine-readable source of truth.",
+    "Firewall reachability is derived from expanded firewall rules, not from declared business data flows.",
+    "Declared data-flow visualization includes only network.data_flows entries.",
+    "Zone firewall connectivity counts unique directed endpoint pairs, not individual ports or rule rows.",
+    "Transitive reachability is a topological closure and does not establish exploit feasibility.",
+    "Trust relationships are visualized separately from network connectivity and business data flows."
+  ]
+}
