@@ -1,0 +1,134 @@
+# LOADER validation tests
+
+This suite checks that the ACME HW3 LOADER rejects malformed JSON and structurally invalid network configurations, and accepts the supplied reference `network.json`.
+
+## Expected project layout
+
+```text
+HMWK3/
+├── data/
+│   └── network.json
+├── script/
+│   ├── loader.py
+│   └── visualization.py
+└── test/
+    └── loader/
+        └── test_loader_validation.py
+```
+
+The test script automatically searches parent folders for the project root, so it works from `test/loader/` without manually setting paths. The original `data/network.json` is never modified: every test uses a temporary copy and output directory.
+
+## Run the tests
+
+From the `HMWK3` project root, with the virtual environment active:
+
+```bash
+source .venv/bin/activate
+python -m unittest discover -s test/loader -p "test_*.py" -v
+```
+
+The suite invokes the real `script/loader.py` CLI using temporary input and output directories. It passes `--no-render` and `--no-visualizations`, so Graphviz and Matplotlib are not required for these validation tests.
+
+If your loader or input JSON is stored elsewhere, you can override the paths:
+
+```bash
+HW3_LOADER_PATH="$PWD/script/loader.py" HW3_NETWORK_JSON="$PWD/data/network.json" \
+python -m unittest discover -s test/loader -p "test_*.py" -v
+```
+
+## What is tested
+
+1. The supplied reference configuration is accepted.
+2. Invalid JSON syntax is rejected with a line and column in the error.
+3. A JSON root that is not an object is rejected.
+4. Missing required root keys are rejected.
+5. Wrong data types (for example, an object instead of an array) are rejected.
+6. Duplicate zone identifiers are rejected.
+7. Hosts that reference unknown zones are rejected.
+8. Firewall rules that reference unknown hosts are rejected.
+9. Firewall ports outside 1–65535 are rejected.
+10. Trust relationships that reference unknown hosts are rejected.
+11. Data-flow endpoints that are neither known hosts nor `ext-*` entities are rejected.
+12. Patch mitigations that reference CVEs not declared on the target host are rejected.
+13. A metadata host-count mismatch is reported as a warning, not a fatal error.
+
+For every rejected input, the suite checks that the loader exits with a non-zero status, prints a useful error, writes `validation_report.json`, and does not produce a graph model or loader summary from invalid input.
+
+## Expected result
+
+```text
+Ran 13 tests
+OK
+```
+
+A passing test suite is evidence that the tested validation cases behave as expected; it is not proof that every possible malformed input has been covered.
+
+
+
+## LOADER Error Handling Demonstration
+
+In addition to the automated validation tests, the project includes a dedicated script, `run_loader_error_demo.py`, designed to demonstrate the actual error-handling behavior of the LOADER.
+
+Unlike tests that only check validation functions, this script executes the real `script/loader.py` as a separate Python process. It creates temporary JSON input files containing intentional errors, invokes LOADER on each file, captures its standard output and error messages, and checks the resulting exit code and validation report.
+
+### Execution
+
+From the project root:
+
+```bash
+python test/loader/run_loader_error_demo.py
+```
+
+Alternatively, from the `test` directory:
+
+```bash
+python loader/run_loader_error_demo.py
+```
+
+The script uses temporary directories for test inputs and outputs. The original `data/network.json` is never modified.
+
+### Test Scenarios
+
+Seven scenarios are executed:
+
+| # | Scenario | Expected behavior |
+|---|---|---|
+| 1 | Invalid JSON syntax (trailing comma) | Reject input and report a syntax error with line and column |
+| 2 | Missing mandatory root key (`goals`) | Reject input and report validation errors |
+| 3 | Host references an unknown zone | Reject input and identify the invalid zone reference |
+| 4 | Firewall port outside the valid range (70000) | Reject input and report the invalid port |
+| 5 | Trust relationship references an unknown host | Reject input and identify the invalid host |
+| 6 | Data flow references an unknown endpoint | Reject input and report the invalid endpoint |
+| 7 | Metadata host-count mismatch | Accept input and report a non-fatal warning |
+
+### Expected Results
+
+For the first six scenarios, LOADER must:
+
+- Reject the invalid input.
+- Return exit code `2`.
+- Print a descriptive error message identifying the validation problem.
+- Generate a `validation_report.json` containing the validation errors.
+- Avoid generating the graph model and loader summary.
+
+The seventh scenario verifies that a metadata inconsistency is treated as a warning rather than a blocking validation error. LOADER is expected to complete successfully with exit code `0`.
+
+### Output Interpretation
+
+The demonstration displays both the actual LOADER output and the results of the demonstration script's own checks.
+
+- `ERROR`, `WARNING` and `VALIDATION FAILED` messages are generated by LOADER.
+- `EXIT CODE` reports the process return code.
+- `VALIDATION REPORT` displays information read from the report generated by LOADER.
+- `CHECK: PASS` indicates that the demonstration script observed the expected behavior.
+- `DEMONSTRATION RESULT` summarizes the overall test outcome.
+
+### Test Results
+
+The demonstration completed successfully:
+
+**7/7 scenarios passed.**
+
+Six invalid inputs were correctly rejected with exit code `2`, while the metadata inconsistency was accepted with a warning and exit code `0`.
+
+This demonstration provides evidence that LOADER detects malformed or inconsistent input, communicates validation failures through explicit diagnostic messages, and prevents graph generation when blocking errors are present.
