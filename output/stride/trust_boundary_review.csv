@@ -1,0 +1,8 @@
+﻿zone,trusted,incoming_declared_flows,outgoing_declared_flows,hosts_with_cross_zone_service_access,review
+corp-lan,True,,,H07; H08; H10; H11,Zone separation is a modeling trust boundary even if both zones are trusted. No standalone STRIDE category is assigned to a boundary; crossings contextualize threats.
+db-zone,True,F3; F4; F5; F6; F7,,H20; H21; H22,Zone separation is a modeling trust boundary even if both zones are trusted. No standalone STRIDE category is assigned to a boundary; crossings contextualize threats.
+dev-lan,True,,,H25,Zone separation is a modeling trust boundary even if both zones are trusted. No standalone STRIDE category is assigned to a boundary; crossings contextualize threats.
+dmz,False,F1; F8; F9,F2,H01; H02; H03; H04; H05; H06,Zone separation is a modeling trust boundary even if both zones are trusted. No standalone STRIDE category is assigned to a boundary; crossings contextualize threats.
+internet,False,,F1; F8; F9,,Zone separation is a modeling trust boundary even if both zones are trusted. No standalone STRIDE category is assigned to a boundary; crossings contextualize threats.
+mgmt,True,F10,,H26; H27,Zone separation is a modeling trust boundary even if both zones are trusted. No standalone STRIDE category is assigned to a boundary; crossings contextualize threats.
+server-lan,True,F2,F3; F4; F5; F6; F7; F10,H13; H14; H15; H16; H17; H18,Zone separation is a modeling trust boundary even if both zones are trusted. No standalone STRIDE category is assigned to a boundary; crossings contextualize threats.

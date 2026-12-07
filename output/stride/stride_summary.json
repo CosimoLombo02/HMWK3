@@ -1,0 +1,104 @@
+{
+  "script_version": "1.0.0",
+  "python_version": "3.15.2",
+  "rules_version": "1.0",
+  "network_sha256": "b253ee61432e74418058de8f194edd579684a1d4947252138f2878a72fe481fa",
+  "graph_sha256": "17d516d5c6b3945e0f5a3d3711322272682aaea81353ab971feb19e2ea35ca5a",
+  "flow_audit_sha256": "680439da9d0c532d1d4c304917e3f3bec92a805d6c54355eb210235cca82156d",
+  "rules_sha256": "6568cece14b8afaaf45f5679e91ffb1c3d3c1d9c031125b570214de5ea84199c",
+  "elements_by_type": {
+    "process": 27,
+    "data_store": 33,
+    "external_entity": 3,
+    "data_flow": 10
+  },
+  "elements_reviewed": 73,
+  "trust_boundaries_reviewed": 7,
+  "candidates": 330,
+  "retained_threats": 213,
+  "by_feasibility": {
+    "SUPPORTED": 25,
+    "CONDITIONAL": 188,
+    "DEFERRED": 46,
+    "EXCLUDED": 71
+  },
+  "by_category": {
+    "S": {
+      "SUPPORTED": 2,
+      "CONDITIONAL": 16,
+      "DEFERRED": 2,
+      "EXCLUDED": 10
+    },
+    "T": {
+      "SUPPORTED": 0,
+      "CONDITIONAL": 57,
+      "DEFERRED": 13,
+      "EXCLUDED": 0
+    },
+    "R": {
+      "SUPPORTED": 0,
+      "CONDITIONAL": 10,
+      "DEFERRED": 0,
+      "EXCLUDED": 53
+    },
+    "I": {
+      "SUPPORTED": 2,
+      "CONDITIONAL": 54,
+      "DEFERRED": 13,
+      "EXCLUDED": 1
+    },
+    "D": {
+      "SUPPORTED": 16,
+      "CONDITIONAL": 43,
+      "DEFERRED": 11,
+      "EXCLUDED": 0
+    },
+    "E": {
+      "SUPPORTED": 5,
+      "CONDITIONAL": 8,
+      "DEFERRED": 7,
+      "EXCLUDED": 7
+    }
+  },
+  "by_element_type": {
+    "process": {
+      "SUPPORTED": 22,
+      "CONDITIONAL": 81,
+      "DEFERRED": 20,
+      "EXCLUDED": 39
+    },
+    "data_store": {
+      "SUPPORTED": 0,
+      "CONDITIONAL": 88,
+      "DEFERRED": 12,
+      "EXCLUDED": 32
+    },
+    "external_entity": {
+      "SUPPORTED": 0,
+      "CONDITIONAL": 5,
+      "DEFERRED": 1,
+      "EXCLUDED": 0
+    },
+    "data_flow": {
+      "SUPPORTED": 3,
+      "CONDITIONAL": 14,
+      "DEFERRED": 13,
+      "EXCLUDED": 0
+    }
+  },
+  "flow_audit_status": {
+    "ALLOWED": 7,
+    "ALLOWED_SERVICE_UNDECLARED": 3
+  },
+  "firewall_distinct_pairs": 198,
+  "service_matched_distinct_pairs": 119,
+  "chart_generated": true,
+  "limits": [
+    "SUPPORTED means an evidence-based threat scenario with initial access modeled; it does not mean exploitation was demonstrated.",
+    "CONDITIONAL threats have explicit unresolved preconditions and are not confirmed attacks.",
+    "DEFERRED and EXCLUDED candidates are outside the retained threat table; exclusions reflect this evidence/model, not universal impossibility.",
+    "No firewall permission, trust relation or hosting association is converted into a new business data flow.",
+    "No path or risk calculation is performed in Task 2."
+  ],
+  "matplotlib_version": "3.11.2"
+}

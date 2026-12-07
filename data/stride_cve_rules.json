@@ -1,0 +1,223 @@
+{
+  "version": "1.0",
+  "review_date": "2026-12-07",
+  "note": "Analyst-defined primary STRIDE effects based on public advisories and the educational inventory. This is not the Task 3 mapping or proof of exploitability. RCE is classified as E because execution authority is exceeded, not because OS root is established.",
+  "rules": {
+    "CVE-2021-41773": {
+      "categories": [
+        "I",
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Apache path traversal and possible file disclosure; code execution is an additional configuration-dependent outcome.",
+      "condition": "File disclosure requires insufficient protection of mapped paths. Code execution additionally requires CGI to be enabled; neither setting is supplied.",
+      "source": "https://cert.europa.eu/publications/security-advisories/2021-054/",
+      "conditional_categories": [
+        "I",
+        "E"
+      ]
+    },
+    "CVE-2021-26855": {
+      "categories": [
+        "S"
+      ],
+      "mode": "remote",
+      "effect": "Exchange SSRF may allow a remote unauthenticated actor to authenticate as the Exchange server.",
+      "condition": "The vulnerable Exchange interface must be accessible. This CVE alone does not establish OS code execution or domain administrator privileges.",
+      "source": "https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/"
+    },
+    "CVE-2019-11510": {
+      "categories": [
+        "I"
+      ],
+      "mode": "remote",
+      "effect": "Pre-authentication arbitrary file disclosure in the VPN appliance; potentially exposes sensitive configuration or credential material.",
+      "condition": "The affected VPN web interface must be accessible; disclosure of particular credentials and subsequent successful reuse are not guaranteed.",
+      "source": "https://nvd.nist.gov/vuln/detail/cve-2019-11510"
+    },
+    "CVE-2011-2523": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "A compromised distribution of vsftpd 2.3.4 contains a backdoor.",
+      "condition": "Requires the specific compromised build and access to the additional backdoor listener. The build is not established and the modeled firewall does not authorize that listener.",
+      "source": "https://nvd.nist.gov/vuln/detail/cve-2011-2523",
+      "defer": true
+    },
+    "CVE-2017-0144": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "SMBv1 remote code execution.",
+      "condition": "Requires access to the vulnerable SMB service; the dataset is taken as the vulnerability inventory.",
+      "source": "https://nvd.nist.gov/vuln/detail/cve-2017-0144"
+    },
+    "CVE-2019-0708": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Remote Desktop Services code execution vulnerability.",
+      "condition": "Requires access to vulnerable RDP; configuration-dependent protections are not specified.",
+      "source": "https://cert.europa.eu/publications/security-advisories/2019-013/"
+    },
+    "CVE-2021-4034": {
+      "categories": [
+        "E"
+      ],
+      "mode": "local",
+      "effect": "Polkit local privilege escalation.",
+      "condition": "Requires local execution on the affected operating system. Database authentication or network reachability alone is insufficient.",
+      "source": "https://access.redhat.com/security/vulnerabilities/RHSB-2022-001"
+    },
+    "CVE-2021-34527": {
+      "categories": [
+        "E"
+      ],
+      "mode": "local_or_remote",
+      "effect": "Print Spooler code execution and privilege escalation.",
+      "condition": "Requires a vulnerable spooler and applicable local or remote prerequisites; the initial S2 user foothold is relevant but configuration and patch state are not independently validated.",
+      "source": "https://nvd.nist.gov/vuln/detail/cve-2021-34527"
+    },
+    "CVE-2021-3156": {
+      "categories": [
+        "E"
+      ],
+      "mode": "local",
+      "effect": "Sudo local privilege escalation.",
+      "condition": "Requires a local user able to execute the affected sudo component; a reachable SSH port is not a local foothold.",
+      "source": "https://cert.europa.eu/publications/security-advisories/2021-007"
+    },
+    "CVE-2020-1472": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Netlogon authentication weakness may grant domain-level privileges.",
+      "condition": "Requires the vulnerable Netlogon remote interface. The scenario models Netlogon on the declared port; actual RPC transport and patch state are not independently established.",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2020-1472"
+    },
+    "CVE-2017-7494": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Samba remote code execution associated with writable shares.",
+      "condition": "Requires access to a writable share and relevant server configuration; write permissions are not specified.",
+      "source": "https://www.samba.org/samba/security/CVE-2017-7494.html",
+      "conditional_categories": [
+        "E"
+      ]
+    },
+    "CVE-2022-26134": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Confluence unauthenticated remote code execution.",
+      "condition": "Requires an accessible vulnerable Confluence service.",
+      "source": "https://support.atlassian.com/atlassian-knowledge-base/kb/faq-for-cve-2022-26134/"
+    },
+    "CVE-2021-22205": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "GitLab web-interface file-processing vulnerability can allow unauthorized code execution.",
+      "condition": "Requires an accessible vulnerable GitLab web interface and affected file-processing component.",
+      "source": "https://cert.europa.eu/publications/security-advisories/2021-060/"
+    },
+    "CVE-2017-5638": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Struts remote code execution through vulnerable multipart request handling.",
+      "condition": "Requires the affected Jakarta multipart parser and a reachable application interface. The parser configuration is not supplied.",
+      "source": "https://cert.europa.eu/publications/security-advisories/2017-005/"
+    },
+    "CVE-2022-0847": {
+      "categories": [
+        "E"
+      ],
+      "mode": "local",
+      "effect": "Dirty Pipe may permit local privilege escalation through unauthorized modification of read-only data.",
+      "condition": "Requires a local execution foothold on the affected kernel.",
+      "source": "https://cert.europa.eu/publications/security-advisories/2022-014/"
+    },
+    "CVE-2021-44228": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Log4j can allow unauthorized code execution when untrusted data reach vulnerable lookup functionality.",
+      "condition": "Requires vulnerable lookup configuration, attacker-controlled data reaching it, and any necessary compatible network access. The latter dependencies are not established by the service inventory.",
+      "source": "https://cert.europa.eu/publications/security-advisories/2021-067/",
+      "conditional_categories": [
+        "E"
+      ]
+    },
+    "CVE-2012-2122": {
+      "categories": [
+        "S"
+      ],
+      "mode": "remote",
+      "effect": "MySQL authentication bypass in certain affected builds.",
+      "condition": "Requires the affected implementation/build and network access to MySQL. A database identity is not OS root.",
+      "source": "https://ubuntu.com/security/CVE-2012-2122",
+      "conditional_categories": [
+        "S"
+      ]
+    },
+    "CVE-2016-5195": {
+      "categories": [
+        "E"
+      ],
+      "mode": "local",
+      "effect": "Dirty COW local operating-system privilege escalation.",
+      "condition": "Requires local code execution; a database session alone does not supply that prerequisite.",
+      "source": "https://ubuntu.com/security/CVE-2016-5195"
+    },
+    "CVE-2022-22965": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Spring data-binding remote code execution in affected deployment environments.",
+      "condition": "Requires the appropriate JDK, application/deployment configuration and reachable service; these deployment details are incomplete.",
+      "source": "https://spring.io/security/cve-2022-22965/",
+      "conditional_categories": [
+        "E"
+      ]
+    },
+    "CVE-2018-7600": {
+      "categories": [
+        "E"
+      ],
+      "mode": "remote",
+      "effect": "Drupal remote code execution.",
+      "condition": "Requires access to the vulnerable Drupal application; no implicit intra-zone network allow is assumed.",
+      "source": "https://www.drupal.org/sa-core-2018-002"
+    },
+    "CVE-2018-15473": {
+      "categories": [
+        "I"
+      ],
+      "mode": "remote",
+      "effect": "OpenSSH account-name enumeration exposes identity information.",
+      "condition": "Requires access to the affected SSH interface. Account enumeration is not credential recovery or authenticated access.",
+      "source": "https://nvd.nist.gov/vuln/detail/cve-2018-15473"
+    },
+    "CVE-2021-43798": {
+      "categories": [
+        "I"
+      ],
+      "mode": "remote",
+      "effect": "Grafana directory traversal may disclose files accessible to the application.",
+      "condition": "Requires access to the affected Grafana web interface. Arbitrary OS privileges are not implied.",
+      "source": "https://grafana.com/blog/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/"
+    }
+  }
+}
