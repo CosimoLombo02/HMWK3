@@ -1,6 +1,6 @@
 {
   "valid": true,
-  "input_file": "/home/cosim/lab_ml/SG/HMWK3/data/network.json",
+  "input_file": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\data\\network.json",
   "script_version": "2.1.0",
   "errors": [],
   "warnings": [

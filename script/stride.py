@@ -37,6 +37,10 @@ DB_PROTOCOLS = {"MYSQL", "POSTGRESQL"}
 FIELDS = ["id", "element", "element_type", "element_label", "stride_category", "violated_property", "description",
           "trust_boundary_crossed", "zone", "host_id", "criticality", "feasibility", "rationale", "preconditions",
           "direct_scenarios", "evidence", "source_urls", "related_goals", "category_code"]
+EXPORT_FIELDS = (
+    "id", "element", "stride_category", "violated_property",
+    "description", "trust_boundary_crossed",
+)
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -484,44 +488,16 @@ def checked_inputs(network_path, loader_output, rule_path):
     return data, graph, audit, rules, warnings
 
 
-def generate_chart(rows, path):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    status_order = [SUPPORTED, CONDITIONAL, DEFERRED, EXCLUDED]
-    counts = Counter((r["category_code"], r["feasibility"]) for r in rows)
-    fig, ax = plt.subplots(figsize=(10.2, 4.8), layout="constrained")
-    data = [[counts[(c, s)] for c in CATEGORIES] for s in status_order]
-    image = ax.imshow(data, cmap="Blues", aspect="auto")
-    ax.set_xticks(range(len(CATEGORIES)), [f"{c}\n{CATEGORIES[c][0]}" for c in CATEGORIES], fontsize=8)
-    ax.set_yticks(range(len(status_order)), [s.title() for s in status_order])
-    ax.set_title("STRIDE candidate review by category and feasibility", weight="bold", pad=15)
-    ax.set_xlabel("Candidate counts, not measured risk")
-    for i, line in enumerate(data):
-        for j, v in enumerate(line):
-            ax.text(j, i, str(v), ha="center", va="center", color="white" if v > max(map(max, data)) * .65 else "black")
-    fig.colorbar(image, ax=ax, label="Count", shrink=.8)
-    fig.savefig(path, dpi=180)
-    plt.close(fig)
-    return matplotlib.__version__
-
-
-def run(network_path, loader_output, output, rule_path, no_chart=False):
+def run(network_path, loader_output, output, rule_path):
     data, graph, audit, rules, warnings = checked_inputs(network_path, loader_output, rule_path)
     model = ThreatModel(data, graph, audit, rules["rules"])
     rows = model.enumerate()
     active = [r for r in rows if r["feasibility"] in ACTIVE]
-    excluded = [r for r in rows if r["feasibility"] not in ACTIVE]
     output.mkdir(parents=True, exist_ok=True)
-    write_csv(output / "threat_table.csv", FIELDS, active)
-    write_json(output / "threat_table.json", active)
-    write_csv(output / "supported_threats.csv", FIELDS, [r for r in active if r["feasibility"] == SUPPORTED])
-    write_csv(output / "conditional_threats.csv", FIELDS, [r for r in active if r["feasibility"] == CONDITIONAL])
-    write_csv(output / "excluded_threats.csv", FIELDS, excluded)
-    write_csv(output / "candidate_audit.csv", FIELDS, rows)
-    write_csv(output / "element_coverage.csv", ["element", "element_type", "candidates", "supported", "conditional", "deferred", "excluded"], model.coverage)
+    exported = [{field: row[field] for field in EXPORT_FIELDS} for row in active]
+    write_csv(output / "threat_table.csv", list(EXPORT_FIELDS), exported)
+    write_json(output / "threat_table.json", exported)
     bs = model.boundaries()
-    write_csv(output / "trust_boundary_review.csv", list(bs[0]), bs)
     mat = {k: Counter(r["feasibility"] for r in rows if r["category_code"] == k) for k in CATEGORIES}
     by_type = {k: Counter(r["feasibility"] for r in rows if r["element_type"] == k) for k in APPLICABILITY}
     summary = {
@@ -536,16 +512,12 @@ def run(network_path, loader_output, output, rule_path, no_chart=False):
         "flow_audit_status": dict(Counter(r["status"] for r in audit)),
         "firewall_distinct_pairs": len({(e["source"], e["target"]) for e in graph["edges"] if e["type"] == "firewall_allows" and e["source"] != e["target"]}),
         "service_matched_distinct_pairs": len({(src, dst) for dst, entries in model.incoming.items() for src, _, _ in entries}),
-        "chart_generated": not no_chart,
         "limits": ["SUPPORTED means an evidence-based threat scenario with initial access modeled; it does not mean exploitation was demonstrated.",
                    "CONDITIONAL threats have explicit unresolved preconditions and are not confirmed attacks.",
                    "DEFERRED and EXCLUDED candidates are outside the retained threat table; exclusions reflect this evidence/model, not universal impossibility.",
                    "No firewall permission, trust relation or hosting association is converted into a new business data flow.",
                    "No path or risk calculation is performed in Task 2."]
     }
-    if not no_chart:
-        summary["matplotlib_version"] = generate_chart(rows, output / "stride_heatmap.png")
-    write_json(output / "stride_summary.json", summary)
     return summary
 
 
@@ -555,10 +527,9 @@ def main(argv=None):
     p.add_argument("--loader-output", type=Path, default=ROOT / "output" / "loader")
     p.add_argument("--output", type=Path, default=ROOT / "output" / "stride")
     p.add_argument("--rules", type=Path, default=ROOT / "data" / "stride_cve_rules.json")
-    p.add_argument("--no-chart", action="store_true", help="Skip optional heatmap (no third-party dependency)")
     args = p.parse_args(argv)
     try:
-        summary = run(args.input, args.loader_output, args.output, args.rules, args.no_chart)
+        summary = run(args.input, args.loader_output, args.output, args.rules)
     except (OSError, ValueError, KeyError, TypeError, ImportError) as exc:
         p.exit(2, f"STRIDE failed: {exc}\n")
     print(json.dumps({"elements_reviewed": summary["elements_reviewed"], "candidates": summary["candidates"], "retained_threats": summary["retained_threats"], "by_feasibility": summary["by_feasibility"]}, indent=2))

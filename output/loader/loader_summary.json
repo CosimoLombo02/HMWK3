@@ -1,7 +1,7 @@
 {
   "script_version": "2.1.0",
-  "input_file": "/home/cosim/lab_ml/SG/HMWK3/data/network.json",
-  "output_directory": "/home/cosim/lab_ml/SG/HMWK3/output/loader",
+  "input_file": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\data\\network.json",
+  "output_directory": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader",
   "valid": true,
   "counts": {
     "zones": 7,
@@ -43,26 +43,26 @@
     "effective_firewall_port_edges": 480
   },
   "dfd": {
-    "dot": "/home/cosim/lab_ml/SG/HMWK3/output/loader/dfd/level1_dfd.dot",
-    "png": "/home/cosim/lab_ml/SG/HMWK3/output/loader/dfd/level1_dfd.png",
-    "svg": "/home/cosim/lab_ml/SG/HMWK3/output/loader/dfd/level1_dfd.svg",
+    "dot": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\dfd\\level1_dfd.dot",
+    "png": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\dfd\\level1_dfd.png",
+    "svg": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\dfd\\level1_dfd.svg",
     "rendered": true,
     "engine": "fdp",
-    "graphviz_version": "fdp - graphviz version 2.43.0 (0)"
+    "graphviz_version": "fdp - graphviz version 16.1.3 (20261206.1658)"
   },
   "visualizations": {
     "generated": true,
-    "visualization_directory": "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations",
+    "visualization_directory": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations",
     "generated_png_count": 8,
     "files": [
-      "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/firewall_reachability_matrix.png",
-      "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/declared_data_flow_matrix.png",
-      "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/transitive_firewall_reachability_matrix.png",
-      "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/reachability_context_matrix.png",
-      "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/zone_firewall_connectivity.png",
-      "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/zone_firewall_topology.png",
-      "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/declared_data_flows_graph.png",
-      "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/trust_relations_graph.png"
+      "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\firewall_reachability_matrix.png",
+      "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\declared_data_flow_matrix.png",
+      "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\transitive_firewall_reachability_matrix.png",
+      "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\reachability_context_matrix.png",
+      "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\zone_firewall_connectivity.png",
+      "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\zone_firewall_topology.png",
+      "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\declared_data_flows_graph.png",
+      "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\trust_relations_graph.png"
     ],
     "warnings": [],
     "notes": [
@@ -99,5 +99,5 @@
     "network.data_flows: firewall permits the expected protocol port for F5, F6, F7, but the destination service is not declared/matched in the host inventory; verify the inventory."
   ],
   "warnings_count": 4,
-  "validation_report": "/home/cosim/lab_ml/SG/HMWK3/output/loader/validation_report.json"
+  "validation_report": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\validation_report.json"
 }

@@ -1,16 +1,16 @@
 {
   "generated": true,
-  "visualization_directory": "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations",
+  "visualization_directory": "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations",
   "generated_png_count": 8,
   "files": [
-    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/firewall_reachability_matrix.png",
-    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/declared_data_flow_matrix.png",
-    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/transitive_firewall_reachability_matrix.png",
-    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/reachability_context_matrix.png",
-    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/zone_firewall_connectivity.png",
-    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/zone_firewall_topology.png",
-    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/declared_data_flows_graph.png",
-    "/home/cosim/lab_ml/SG/HMWK3/output/loader/visualizations/trust_relations_graph.png"
+    "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\firewall_reachability_matrix.png",
+    "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\declared_data_flow_matrix.png",
+    "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\transitive_firewall_reachability_matrix.png",
+    "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\reachability_context_matrix.png",
+    "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\zone_firewall_connectivity.png",
+    "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\zone_firewall_topology.png",
+    "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\declared_data_flows_graph.png",
+    "C:\\Users\\Simone\\Documents\\HM3 Security Governance\\HMWK3\\output\\loader\\visualizations\\trust_relations_graph.png"
   ],
   "warnings": [],
   "notes": [

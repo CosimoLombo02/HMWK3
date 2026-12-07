@@ -114,14 +114,21 @@ class StrideTests(unittest.TestCase):
         before = {p:stride.sha256(p) for p in inputs}
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
-            summary = stride.run(self.network,self.loader_output,out,self.rules_path,no_chart=True)
+            summary = stride.run(self.network,self.loader_output,out,self.rules_path)
             active = stride.load_csv(out/'threat_table.csv')
-            omitted = stride.load_csv(out/'excluded_threats.csv')
+            omitted = [r for r in self.rows if r['feasibility'] not in stride.ACTIVE]
+            self.assertEqual({p.name for p in out.iterdir()}, {'threat_table.csv', 'threat_table.json'})
             self.assertEqual(summary['by_feasibility'], {'SUPPORTED':25,'CONDITIONAL':188,'DEFERRED':46,'EXCLUDED':71})
             self.assertEqual(len(active)+len(omitted),330)
             self.assertFalse({x['id'] for x in active} & {x['id'] for x in omitted})
-            self.assertEqual({r['feasibility'] for r in active},stride.ACTIVE)
-            self.assertEqual(stride.load_json(out/'threat_table.json'),[r for r in self.rows if r['feasibility'] in stride.ACTIVE])
+            fields = ('id', 'element', 'stride_category', 'violated_property',
+                      'description', 'trust_boundary_crossed')
+            expected = [{k: r[k] for k in fields} for r in self.rows if r['feasibility'] in stride.ACTIVE]
+            self.assertEqual(tuple(active[0]), fields)
+            self.assertEqual(active, expected)
+            exported_json = stride.load_json(out/'threat_table.json')
+            self.assertTrue(all(tuple(r) == fields for r in exported_json))
+            self.assertEqual(exported_json, expected)
         self.assertEqual(before,{p:stride.sha256(p) for p in inputs})
 
 
