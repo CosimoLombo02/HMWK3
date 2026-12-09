@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the ACME Retail vulnerability MultiGraph for HW3.
 
-The primary graph follows the course definition:
-  * node identity is exactly <privilege, host>;
-  * directed edges represent a vulnerability (CVE) that changes the
-    attacker's privilege/state on a target host;
-  * edge preconditions describe the source privilege, vulnerable service,
-    firewall permission and rule-specific prerequisites;
-  * edge postconditions explicitly state the privilege gained.
-
-Trust relationships and authentication misconfigurations are retained as
-SUPPORTING transitions outside the primary MultiGraph. They are used only by
-the extended path/risk analysis and are rendered separately, never presented
-as CVE exploit edges.
-
-No vulnerability is executed. All results are model-based and conditional on
-the supplied inventory, firewall rules and analyst outcome assumptions.
-"""
 from __future__ import annotations
 
 import argparse
