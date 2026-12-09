@@ -533,7 +533,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
             can_pivot = current_privilege in HOST_EXEC_PRIVILEGES
 
             # 1. Vulnerability-based transitions: the ONLY edges in the
-            # professor's primary MultiGraph.
+            #  primary MultiGraph.
             if can_pivot:
                 local_host = hosts[current_host]
                 for vuln in local_host.get("vulnerabilities", []):
@@ -1189,7 +1189,7 @@ def _supporting_legend_cluster_lines() -> list[str]:
         '        <TR><TD ALIGN="LEFT">Misconfiguration MC*</TD><TD ALIGN="LEFT">Declared authentication/default-credential weakness.</TD></TR>',
         '        <TR><TD><FONT COLOR="#16834A"><B>······▶</B></FONT></TD><TD ALIGN="LEFT">SUPPORTED: service/port and firewall evidence match.</TD></TR>',
         '        <TR><TD><FONT COLOR="#D97706"><B>······▶</B></FONT></TD><TD ALIGN="LEFT">CONDITIONAL: declared relationship lacks complete technical corroboration.</TD></TR>',
-        '        <TR><TD COLSPAN="2" ALIGN="LEFT">These links are kept outside the  CVE MultiGraph and are included only in extended risk-path analysis.</TD></TR>',
+        '        <TR><TD COLSPAN="2" ALIGN="LEFT">These links are kept outside the CVE MultiGraph and are included only in extended risk-path analysis.</TD></TR>',
         '      </TABLE>',
         '    >];',
         '  }',

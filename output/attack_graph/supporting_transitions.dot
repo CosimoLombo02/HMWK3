@@ -43,7 +43,7 @@ digraph SupportingTransitions {
         <TR><TD ALIGN="LEFT">Misconfiguration MC*</TD><TD ALIGN="LEFT">Declared authentication/default-credential weakness.</TD></TR>
         <TR><TD><FONT COLOR="#16834A"><B>······▶</B></FONT></TD><TD ALIGN="LEFT">SUPPORTED: service/port and firewall evidence match.</TD></TR>
         <TR><TD><FONT COLOR="#D97706"><B>······▶</B></FONT></TD><TD ALIGN="LEFT">CONDITIONAL: declared relationship lacks complete technical corroboration.</TD></TR>
-        <TR><TD COLSPAN="2" ALIGN="LEFT">These links are kept outside the professor-defined CVE MultiGraph and are included only in extended risk-path analysis.</TD></TR>
+        <TR><TD COLSPAN="2" ALIGN="LEFT">These links are kept outside the CVE MultiGraph and are included only in extended risk-path analysis.</TD></TR>
       </TABLE>
     >];
   }

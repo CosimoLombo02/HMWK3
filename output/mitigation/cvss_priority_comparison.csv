@@ -1,0 +1,6 @@
+﻿host_id,host_name,cve,cvss_version,cvss_base_score,severity,goal_paths_affected,matching_patch_mitigations,nvd_url
+H19,log-server,CVE-2021-44228,CVSS v3.1,10.0,CRITICAL,0,,https://nvd.nist.gov/vuln/detail/CVE-2021-44228
+H17,app-server,CVE-2017-5638,CVSS v3.1,9.8,CRITICAL,146,M06,https://nvd.nist.gov/vuln/detail/CVE-2017-5638
+H08,ws-finance,CVE-2019-0708,CVSS v3.1,9.8,CRITICAL,146,M05,https://nvd.nist.gov/vuln/detail/CVE-2019-0708
+H05,ftp-partners,CVE-2011-2523,CVSS v3.1,9.8,CRITICAL,0,M04,https://nvd.nist.gov/vuln/detail/CVE-2011-2523
+H15,wiki,CVE-2022-26134,CVSS v3.1,9.8,CRITICAL,0,M15,https://nvd.nist.gov/vuln/detail/CVE-2022-26134

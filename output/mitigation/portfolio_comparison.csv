@@ -1,0 +1,5 @@
+﻿strategy,budget_percent,budget_eur,spent_eur,unused_budget_eur,aggregate_baseline_path_risk,aggregate_residual_path_risk,aggregate_risk_reduction_percent,baseline_paths,surviving_paths,prevented_paths,optimization_seconds,exact_subsets_considered,exact_feasible_subsets
+GREEDY,30,74010,12500,61510,2550.0,0.0,100.0,254,0,254,0.163164,,
+EXACT,30,74010,12500,61510,2550.0,0.0,100.0,254,0,254,0.021081,4096,1739
+GREEDY,60,148020,12500,135520,2550.0,0.0,100.0,254,0,254,0.084971,,
+EXACT,60,148020,12500,135520,2550.0,0.0,100.0,254,0,254,0.020241,4096,4049

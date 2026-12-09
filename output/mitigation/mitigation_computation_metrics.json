@@ -1,0 +1,32 @@
+{
+  "total_execution_seconds": 3.640653,
+  "path_count_evaluated": 254,
+  "exact_subset_count_per_budget": 4096,
+  "optimizers": [
+    {
+      "strategy": "GREEDY",
+      "budget_percent": 30,
+      "optimization_seconds": 0.163164
+    },
+    {
+      "strategy": "EXACT",
+      "budget_percent": 30,
+      "optimization_seconds": 0.021081
+    },
+    {
+      "strategy": "GREEDY",
+      "budget_percent": 60,
+      "optimization_seconds": 0.084971
+    },
+    {
+      "strategy": "EXACT",
+      "budget_percent": 60,
+      "optimization_seconds": 0.020241
+    }
+  ],
+  "charts": [
+    "risk_by_goal_before_after.png",
+    "greedy_vs_exact.png",
+    "critical_edges.png"
+  ]
+}

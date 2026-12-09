@@ -1,0 +1,17 @@
+﻿strategy,budget_percent,budget_eur,spent_eur,mitigation_id,name,type,cost_eur,effect_kind,affected_edge_count,rationale
+GREEDY,30,74010,12500,M17,Disable SSH password login and enable lockout on H26,fix_misconfig,500,block_edges,4,Removes supporting transitions that depend on the specified misconfiguration.
+GREEDY,30,74010,12500,M07,Patch Zerologon and enforce secure channel on H13,patch,3000,block_edges,4,Removes CVE exploit transitions matching the exact host/CVE targets.
+GREEDY,30,74010,12500,M01,Patch Apache httpd on H01,patch,4000,block_edges,5,Removes CVE exploit transitions matching the exact host/CVE targets.
+GREEDY,30,74010,12500,M06,Patch Struts on H17,patch,5000,block_edges,5,Removes CVE exploit transitions matching the exact host/CVE targets.
+EXACT,30,74010,12500,M01,Patch Apache httpd on H01,patch,4000,block_edges,5,Removes CVE exploit transitions matching the exact host/CVE targets.
+EXACT,30,74010,12500,M06,Patch Struts on H17,patch,5000,block_edges,5,Removes CVE exploit transitions matching the exact host/CVE targets.
+EXACT,30,74010,12500,M07,Patch Zerologon and enforce secure channel on H13,patch,3000,block_edges,4,Removes CVE exploit transitions matching the exact host/CVE targets.
+EXACT,30,74010,12500,M17,Disable SSH password login and enable lockout on H26,fix_misconfig,500,block_edges,4,Removes supporting transitions that depend on the specified misconfiguration.
+GREEDY,60,148020,12500,M17,Disable SSH password login and enable lockout on H26,fix_misconfig,500,block_edges,4,Removes supporting transitions that depend on the specified misconfiguration.
+GREEDY,60,148020,12500,M07,Patch Zerologon and enforce secure channel on H13,patch,3000,block_edges,4,Removes CVE exploit transitions matching the exact host/CVE targets.
+GREEDY,60,148020,12500,M01,Patch Apache httpd on H01,patch,4000,block_edges,5,Removes CVE exploit transitions matching the exact host/CVE targets.
+GREEDY,60,148020,12500,M06,Patch Struts on H17,patch,5000,block_edges,5,Removes CVE exploit transitions matching the exact host/CVE targets.
+EXACT,60,148020,12500,M01,Patch Apache httpd on H01,patch,4000,block_edges,5,Removes CVE exploit transitions matching the exact host/CVE targets.
+EXACT,60,148020,12500,M06,Patch Struts on H17,patch,5000,block_edges,5,Removes CVE exploit transitions matching the exact host/CVE targets.
+EXACT,60,148020,12500,M07,Patch Zerologon and enforce secure channel on H13,patch,3000,block_edges,4,Removes CVE exploit transitions matching the exact host/CVE targets.
+EXACT,60,148020,12500,M17,Disable SSH password login and enable lockout on H26,fix_misconfig,500,block_edges,4,Removes supporting transitions that depend on the specified misconfiguration.

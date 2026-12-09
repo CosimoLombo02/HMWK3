@@ -1,0 +1,731 @@
+{
+  "schema_version": "2.0",
+  "total_mitigation_cost_eur": 246700,
+  "budgets": {
+    "30": 74010,
+    "60": 148020
+  },
+  "path_count": 254,
+  "baseline": {
+    "aggregate_path_risk": 2550.0,
+    "surviving_paths": 254,
+    "goals": [
+      {
+        "goal_id": "G1",
+        "baseline_target_risk": 20.0,
+        "residual_target_risk": 20.0,
+        "baseline_paths": 215,
+        "surviving_paths": 215,
+        "prevented_paths": 0,
+        "baseline_formal_paths": 16,
+        "surviving_formal_paths": 16,
+        "baseline_partial_paths": 199,
+        "surviving_partial_paths": 199,
+        "residual_risk_level": "Critical"
+      },
+      {
+        "goal_id": "G2",
+        "baseline_target_risk": 10.0,
+        "residual_target_risk": 10.0,
+        "baseline_paths": 7,
+        "surviving_paths": 7,
+        "prevented_paths": 0,
+        "baseline_formal_paths": 7,
+        "surviving_formal_paths": 7,
+        "baseline_partial_paths": 0,
+        "surviving_partial_paths": 0,
+        "residual_risk_level": "High"
+      },
+      {
+        "goal_id": "G3",
+        "baseline_target_risk": 10.0,
+        "residual_target_risk": 10.0,
+        "baseline_paths": 32,
+        "surviving_paths": 32,
+        "prevented_paths": 0,
+        "baseline_formal_paths": 32,
+        "surviving_formal_paths": 32,
+        "baseline_partial_paths": 0,
+        "surviving_partial_paths": 0,
+        "residual_risk_level": "High"
+      }
+    ]
+  },
+  "optimization_objective": "Minimize the sum of residual ordinal attack-path risk scores; tie-break by surviving path count, spend, and number of controls.",
+  "strategies": [
+    {
+      "strategy": "GREEDY",
+      "budget_percent": 30,
+      "budget_eur": 74010,
+      "spent_eur": 12500,
+      "unused_budget_eur": 61510,
+      "selected_ids": [
+        "M17",
+        "M07",
+        "M01",
+        "M06"
+      ],
+      "aggregate_baseline_path_risk": 2550.0,
+      "aggregate_residual_path_risk": 0.0,
+      "aggregate_risk_reduction_percent": 100.0,
+      "baseline_paths": 254,
+      "surviving_paths": 0,
+      "prevented_paths": 254,
+      "optimization_seconds": 0.163164,
+      "method": "Dynamic greedy baseline; at each iteration selects the largest marginal path-risk reduction per euro.",
+      "greedy_trace": [
+        {
+          "selected_id": "M17",
+          "cost_eur": 500,
+          "marginal_risk_reduction": 1960.0,
+          "risk_reduction_per_eur": 3.92,
+          "additional_paths_prevented": 196
+        },
+        {
+          "selected_id": "M07",
+          "cost_eur": 3000,
+          "marginal_risk_reduction": 450.0,
+          "risk_reduction_per_eur": 0.15,
+          "additional_paths_prevented": 45
+        },
+        {
+          "selected_id": "M01",
+          "cost_eur": 4000,
+          "marginal_risk_reduction": 90.0,
+          "risk_reduction_per_eur": 0.0225,
+          "additional_paths_prevented": 9
+        },
+        {
+          "selected_id": "M06",
+          "cost_eur": 5000,
+          "marginal_risk_reduction": 50.0,
+          "risk_reduction_per_eur": 0.01,
+          "additional_paths_prevented": 4
+        }
+      ],
+      "exact_subsets_considered": null,
+      "exact_feasible_subsets": null,
+      "goal_results": [
+        {
+          "goal_id": "G1",
+          "baseline_target_risk": 20.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 215,
+          "surviving_paths": 0,
+          "prevented_paths": 215,
+          "baseline_formal_paths": 16,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 199,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        },
+        {
+          "goal_id": "G2",
+          "baseline_target_risk": 10.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 7,
+          "surviving_paths": 0,
+          "prevented_paths": 7,
+          "baseline_formal_paths": 7,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 0,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        },
+        {
+          "goal_id": "G3",
+          "baseline_target_risk": 10.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 32,
+          "surviving_paths": 0,
+          "prevented_paths": 32,
+          "baseline_formal_paths": 32,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 0,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        }
+      ]
+    },
+    {
+      "strategy": "EXACT",
+      "budget_percent": 30,
+      "budget_eur": 74010,
+      "spent_eur": 12500,
+      "unused_budget_eur": 61510,
+      "selected_ids": [
+        "M01",
+        "M06",
+        "M07",
+        "M17"
+      ],
+      "aggregate_baseline_path_risk": 2550.0,
+      "aggregate_residual_path_risk": 0.0,
+      "aggregate_risk_reduction_percent": 100.0,
+      "baseline_paths": 254,
+      "surviving_paths": 0,
+      "prevented_paths": 254,
+      "optimization_seconds": 0.021081,
+      "method": "Exact exhaustive subset search; all subsets of quantified preventive controls evaluated.",
+      "greedy_trace": [],
+      "exact_subsets_considered": 4096,
+      "exact_feasible_subsets": 1739,
+      "goal_results": [
+        {
+          "goal_id": "G1",
+          "baseline_target_risk": 20.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 215,
+          "surviving_paths": 0,
+          "prevented_paths": 215,
+          "baseline_formal_paths": 16,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 199,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        },
+        {
+          "goal_id": "G2",
+          "baseline_target_risk": 10.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 7,
+          "surviving_paths": 0,
+          "prevented_paths": 7,
+          "baseline_formal_paths": 7,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 0,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        },
+        {
+          "goal_id": "G3",
+          "baseline_target_risk": 10.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 32,
+          "surviving_paths": 0,
+          "prevented_paths": 32,
+          "baseline_formal_paths": 32,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 0,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        }
+      ]
+    },
+    {
+      "strategy": "GREEDY",
+      "budget_percent": 60,
+      "budget_eur": 148020,
+      "spent_eur": 12500,
+      "unused_budget_eur": 135520,
+      "selected_ids": [
+        "M17",
+        "M07",
+        "M01",
+        "M06"
+      ],
+      "aggregate_baseline_path_risk": 2550.0,
+      "aggregate_residual_path_risk": 0.0,
+      "aggregate_risk_reduction_percent": 100.0,
+      "baseline_paths": 254,
+      "surviving_paths": 0,
+      "prevented_paths": 254,
+      "optimization_seconds": 0.084971,
+      "method": "Dynamic greedy baseline; at each iteration selects the largest marginal path-risk reduction per euro.",
+      "greedy_trace": [
+        {
+          "selected_id": "M17",
+          "cost_eur": 500,
+          "marginal_risk_reduction": 1960.0,
+          "risk_reduction_per_eur": 3.92,
+          "additional_paths_prevented": 196
+        },
+        {
+          "selected_id": "M07",
+          "cost_eur": 3000,
+          "marginal_risk_reduction": 450.0,
+          "risk_reduction_per_eur": 0.15,
+          "additional_paths_prevented": 45
+        },
+        {
+          "selected_id": "M01",
+          "cost_eur": 4000,
+          "marginal_risk_reduction": 90.0,
+          "risk_reduction_per_eur": 0.0225,
+          "additional_paths_prevented": 9
+        },
+        {
+          "selected_id": "M06",
+          "cost_eur": 5000,
+          "marginal_risk_reduction": 50.0,
+          "risk_reduction_per_eur": 0.01,
+          "additional_paths_prevented": 4
+        }
+      ],
+      "exact_subsets_considered": null,
+      "exact_feasible_subsets": null,
+      "goal_results": [
+        {
+          "goal_id": "G1",
+          "baseline_target_risk": 20.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 215,
+          "surviving_paths": 0,
+          "prevented_paths": 215,
+          "baseline_formal_paths": 16,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 199,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        },
+        {
+          "goal_id": "G2",
+          "baseline_target_risk": 10.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 7,
+          "surviving_paths": 0,
+          "prevented_paths": 7,
+          "baseline_formal_paths": 7,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 0,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        },
+        {
+          "goal_id": "G3",
+          "baseline_target_risk": 10.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 32,
+          "surviving_paths": 0,
+          "prevented_paths": 32,
+          "baseline_formal_paths": 32,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 0,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        }
+      ]
+    },
+    {
+      "strategy": "EXACT",
+      "budget_percent": 60,
+      "budget_eur": 148020,
+      "spent_eur": 12500,
+      "unused_budget_eur": 135520,
+      "selected_ids": [
+        "M01",
+        "M06",
+        "M07",
+        "M17"
+      ],
+      "aggregate_baseline_path_risk": 2550.0,
+      "aggregate_residual_path_risk": 0.0,
+      "aggregate_risk_reduction_percent": 100.0,
+      "baseline_paths": 254,
+      "surviving_paths": 0,
+      "prevented_paths": 254,
+      "optimization_seconds": 0.020241,
+      "method": "Exact exhaustive subset search; all subsets of quantified preventive controls evaluated.",
+      "greedy_trace": [],
+      "exact_subsets_considered": 4096,
+      "exact_feasible_subsets": 4049,
+      "goal_results": [
+        {
+          "goal_id": "G1",
+          "baseline_target_risk": 20.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 215,
+          "surviving_paths": 0,
+          "prevented_paths": 215,
+          "baseline_formal_paths": 16,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 199,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        },
+        {
+          "goal_id": "G2",
+          "baseline_target_risk": 10.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 7,
+          "surviving_paths": 0,
+          "prevented_paths": 7,
+          "baseline_formal_paths": 7,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 0,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        },
+        {
+          "goal_id": "G3",
+          "baseline_target_risk": 10.0,
+          "residual_target_risk": 0.0,
+          "baseline_paths": 32,
+          "surviving_paths": 0,
+          "prevented_paths": 32,
+          "baseline_formal_paths": 32,
+          "surviving_formal_paths": 0,
+          "baseline_partial_paths": 0,
+          "surviving_partial_paths": 0,
+          "residual_risk_level": "Low"
+        }
+      ]
+    }
+  ],
+  "mitigation_effects": {
+    "M01": {
+      "id": "M01",
+      "name": "Patch Apache httpd on H01",
+      "type": "patch",
+      "cost_eur": 4000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0001",
+        "V0008",
+        "V0015",
+        "V0032",
+        "V0045"
+      ],
+      "affected_edge_count": 5,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M02": {
+      "id": "M02",
+      "name": "Patch Exchange on H03",
+      "type": "patch",
+      "cost_eur": 9000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0002",
+        "V0009",
+        "V0016",
+        "V0033",
+        "V0046"
+      ],
+      "affected_edge_count": 5,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M03": {
+      "id": "M03",
+      "name": "Patch Pulse Secure on H04",
+      "type": "patch",
+      "cost_eur": 6000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [],
+      "affected_edge_count": 0,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M04": {
+      "id": "M04",
+      "name": "Retire vsftpd, move to SFTP on H05",
+      "type": "patch",
+      "cost_eur": 3000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [],
+      "affected_edge_count": 0,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M05": {
+      "id": "M05",
+      "name": "Patch Windows 7 workstations (upgrade to Windows 10)",
+      "type": "patch",
+      "cost_eur": 25000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0022",
+        "V0027",
+        "V0028",
+        "V0040",
+        "V0041"
+      ],
+      "affected_edge_count": 5,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M06": {
+      "id": "M06",
+      "name": "Patch Struts on H17",
+      "type": "patch",
+      "cost_eur": 5000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0003",
+        "V0014",
+        "V0021",
+        "V0038",
+        "V0051"
+      ],
+      "affected_edge_count": 5,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M07": {
+      "id": "M07",
+      "name": "Patch Zerologon and enforce secure channel on H13",
+      "type": "patch",
+      "cost_eur": 3000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0010",
+        "V0017",
+        "V0034",
+        "V0047"
+      ],
+      "affected_edge_count": 4,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M08": {
+      "id": "M08",
+      "name": "Patch Linux local privilege escalations (polkit, sudo) fleet-wide",
+      "type": "patch",
+      "cost_eur": 8000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [],
+      "affected_edge_count": 0,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M09": {
+      "id": "M09",
+      "name": "Upgrade MySQL and kernel on H20",
+      "type": "patch",
+      "cost_eur": 15000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0004",
+        "V0006",
+        "V0031",
+        "V0044",
+        "V0054"
+      ],
+      "affected_edge_count": 5,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M10": {
+      "id": "M10",
+      "name": "Block direct DMZ to DB flow (H01 to H20), route via application tier",
+      "type": "block_flow",
+      "cost_eur": 12000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0004"
+      ],
+      "affected_edge_count": 1,
+      "factor": null,
+      "rationale": "Removes attack transitions whose source, destination and port match a blocked host/zone flow."
+    },
+    "M11": {
+      "id": "M11",
+      "name": "Segment corp-lan from server-lan (allow only AD and file services)",
+      "type": "block_flow",
+      "cost_eur": 30000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0012",
+        "V0013",
+        "V0014",
+        "V0019",
+        "V0020",
+        "V0021",
+        "V0036",
+        "V0037",
+        "V0038",
+        "V0049",
+        "V0050",
+        "V0051"
+      ],
+      "affected_edge_count": 12,
+      "factor": null,
+      "rationale": "Removes attack transitions whose source, destination and port match a blocked host/zone flow."
+    },
+    "M12": {
+      "id": "M12",
+      "name": "Remove cached domain-admin credentials from H11 (tiered admin model, LAPS)",
+      "type": "remove_trust",
+      "cost_eur": 10000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "A0001",
+        "A0006"
+      ],
+      "affected_edge_count": 2,
+      "factor": null,
+      "rationale": "Removes supporting transitions that use one of the revoked trust relationships."
+    },
+    "M13": {
+      "id": "M13",
+      "name": "Restrict VPN pool: block H04 to corp-lan except required ports",
+      "type": "block_flow",
+      "cost_eur": 7000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [],
+      "affected_edge_count": 0,
+      "factor": null,
+      "rationale": "Removes attack transitions whose source, destination and port match a blocked host/zone flow."
+    },
+    "M14": {
+      "id": "M14",
+      "name": "Deploy EDR on all servers (halves exploit success: x2 mean time to attack)",
+      "type": "scale_time",
+      "cost_eur": 45000,
+      "effect_kind": "scale_likelihood_time",
+      "affected_edge_ids": [
+        "V0001",
+        "V0002",
+        "V0003",
+        "V0004",
+        "V0005",
+        "V0006",
+        "V0007",
+        "V0008",
+        "V0009",
+        "V0010",
+        "V0011",
+        "V0012",
+        "V0013",
+        "V0014",
+        "V0015",
+        "V0016",
+        "V0017",
+        "V0018",
+        "V0019",
+        "V0020",
+        "V0021",
+        "V0022",
+        "V0023",
+        "V0024",
+        "V0025",
+        "V0026",
+        "V0027",
+        "V0028",
+        "V0029",
+        "V0030",
+        "V0031",
+        "V0032",
+        "V0033",
+        "V0034",
+        "V0035",
+        "V0036",
+        "V0037",
+        "V0038",
+        "V0039",
+        "V0040",
+        "V0041",
+        "V0042",
+        "V0043",
+        "V0044",
+        "V0045",
+        "V0046",
+        "V0047",
+        "V0048",
+        "V0049",
+        "V0050",
+        "V0051",
+        "V0052",
+        "V0053",
+        "V0054",
+        "V0055"
+      ],
+      "affected_edge_count": 55,
+      "factor": 2.0,
+      "rationale": "For paths using a covered CVE exploit, multiplies the affected transition-time components by 2 and applies a 1/2 likelihood multiplier once per path. This is the supplied M14 scenario assumption, not measured EDR efficacy."
+    },
+    "M15": {
+      "id": "M15",
+      "name": "Patch Grafana and Confluence",
+      "type": "patch",
+      "cost_eur": 4000,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "V0012",
+        "V0019",
+        "V0036",
+        "V0049"
+      ],
+      "affected_edge_count": 4,
+      "factor": null,
+      "rationale": "Removes CVE exploit transitions matching the exact host/CVE targets."
+    },
+    "M16": {
+      "id": "M16",
+      "name": "Rotate default printer password",
+      "type": "fix_misconfig",
+      "cost_eur": 200,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [],
+      "affected_edge_count": 0,
+      "factor": null,
+      "rationale": "Removes supporting transitions that depend on the specified misconfiguration."
+    },
+    "M17": {
+      "id": "M17",
+      "name": "Disable SSH password login and enable lockout on H26",
+      "type": "fix_misconfig",
+      "cost_eur": 500,
+      "effect_kind": "block_edges",
+      "affected_edge_ids": [
+        "A0002",
+        "A0003",
+        "A0009",
+        "A0012"
+      ],
+      "affected_edge_count": 4,
+      "factor": null,
+      "rationale": "Removes supporting transitions that depend on the specified misconfiguration."
+    },
+    "M18": {
+      "id": "M18",
+      "name": "Full network IDS (detection only, no effect on path feasibility)",
+      "type": "detect_only",
+      "cost_eur": 60000,
+      "effect_kind": "detection_only",
+      "affected_edge_ids": [],
+      "affected_edge_count": 0,
+      "factor": null,
+      "rationale": "Detection-only control. It does not remove a path or have a quantified risk effect in this model."
+    }
+  },
+  "critical_edge": {
+    "edge_id": "A0005",
+    "edge_kind": "trust_use",
+    "label": "Trust T8 (domain-admin)",
+    "cve": "",
+    "trust_id": "T8",
+    "misconfiguration_id": null,
+    "source": "<domain_admin,H13>",
+    "target": "<domain_admin,H26>",
+    "source_host": "H13",
+    "target_host": "H26",
+    "paths_broken_if_removed": 153,
+    "affected_goals": "G1;G3",
+    "recommendation": "Prioritize review/removal if operationally valid; edge count is based on enumerated paths, not exploit probability."
+  },
+  "critical_vulnerability": {
+    "target_host": "H13",
+    "cve": "CVE-2020-1472",
+    "paths_broken_if_all_edges_removed": 208,
+    "path_ids": "AP-S2-G1-0005;AP-S2-G1-0006;AP-S2-G1-0007;AP-S2-G1-0009;AP-S2-G1-0010;AP-S2-G1-0011;AP-S2-G1-0012;AP-S2-G1-0013;AP-S2-G1-0014;AP-S2-G1-0015;AP-S2-G1-0016;AP-S2-G1-0017;AP-S2-G1-0018;AP-S2-G1-0019;AP-S2-G1-0023;AP-S2-G1-0024;AP-S2-G1-0025;AP-S2-G1-0026;AP-S2-G1-0027;AP-S2-G1-0028;AP-S2-G1-0029;AP-S2-G1-0030;AP-S2-G1-0031;AP-S2-G1-0032;AP-S2-G1-0033;AP-S2-G1-0034;AP-S2-G1-0035;AP-S2-G1-0036;AP-S2-G1-0037;AP-S2-G1-0038;AP-S2-G1-0044;AP-S2-G1-0045;AP-S2-G1-0046;AP-S2-G1-0047;AP-S2-G1-0048;AP-S2-G1-0049;AP-S2-G1-0050;AP-S2-G1-0051;AP-S2-G1-0052;AP-S2-G1-0053;AP-S2-G1-0054;AP-S2-G1-0060;AP-S2-G1-0061;AP-S2-G1-0062;AP-S2-G1-0063;AP-S2-G1-0064;AP-S2-G1-0065;AP-S2-G1-0066;AP-S2-G1-0067;AP-S2-G1-0068;AP-S2-G1-0069;AP-S2-G1-0070;AP-S2-G1-0071;AP-S2-G1-0072;AP-S2-G1-0073;AP-S2-G1-0074;AP-S2-G1-0075;AP-S2-G1-0082;AP-S2-G1-0083;AP-S2-G1-0084;AP-S2-G1-0085;AP-S2-G1-0086;AP-S2-G1-0087;AP-S2-G1-0088;AP-S2-G1-0089;AP-S2-G1-0090;AP-S2-G1-0091;AP-S2-G1-0092;AP-S2-G1-0098;AP-S2-G1-0099;AP-S2-G1-0100;AP-S2-G1-0101;AP-S2-G1-0102;AP-S2-G1-0103;AP-S2-G1-0110;AP-S2-G1-0111;AP-S2-G1-0112;AP-S2-G1-0113;AP-S2-G1-0114;AP-S2-G1-0115;AP-S2-G1-0116;AP-S2-G1-0117;AP-S2-G1-0118;AP-S2-G1-0119;AP-S2-G1-0120;AP-S2-G1-0121;AP-S2-G1-0122;AP-S2-G1-0123;AP-S2-G1-0124;AP-S2-G1-0125;AP-S2-G1-0126;AP-S2-G1-0127;AP-S2-G1-0128;AP-S2-G1-0129;AP-S2-G1-0130;AP-S2-G1-0131;AP-S2-G1-0132;AP-S2-G1-0133;AP-S2-G1-0134;AP-S2-G1-0135;AP-S2-G1-0136;AP-S2-G1-0137;AP-S2-G1-0138;AP-S2-G1-0139;AP-S2-G1-0140;AP-S2-G1-0141;AP-S2-G1-0142;AP-S2-G1-0143;AP-S2-G1-0149;AP-S2-G1-0150;AP-S2-G1-0151;AP-S2-G1-0152;AP-S2-G1-0153;AP-S2-G1-0154;AP-S2-G1-0155;AP-S2-G1-0156;AP-S2-G1-0157;AP-S2-G1-0158;AP-S2-G1-0159;AP-S2-G1-0160;AP-S2-G1-0161;AP-S2-G1-0162;AP-S2-G1-0163;AP-S2-G1-0164;AP-S2-G1-0165;AP-S2-G1-0166;AP-S2-G1-0167;AP-S2-G1-0168;AP-S2-G1-0169;AP-S2-G1-0170;AP-S2-G1-0171;AP-S2-G1-0172;AP-S2-G1-0173;AP-S2-G1-0174;AP-S2-G1-0175;AP-S2-G1-0176;AP-S2-G1-0177;AP-S2-G1-0178;AP-S2-G1-0179;AP-S2-G1-0180;AP-S2-G1-0181;AP-S2-G1-0182;AP-S2-G1-0183;AP-S2-G1-0184;AP-S2-G1-0185;AP-S2-G1-0186;AP-S2-G1-0187;AP-S2-G1-0188;AP-S2-G1-0189;AP-S2-G1-0190;AP-S2-G1-0191;AP-S2-G1-0192;AP-S2-G1-0193;AP-S2-G1-0194;AP-S2-G1-0195;AP-S2-G1-0196;AP-S2-G1-0197;AP-S2-G1-0198;AP-S2-G1-0199;AP-S2-G1-0200;AP-S2-G1-0201;AP-S2-G1-0202;AP-S2-G1-0203;AP-S2-G1-0204;AP-S2-G1-0205;AP-S2-G1-0206;AP-S2-G1-0207;AP-S2-G1-0208;AP-S2-G1-0209;AP-S2-G1-0210;AP-S2-G1-0211;AP-S2-G1-0212;AP-S2-G1-0213;AP-S2-G2-0216;AP-S2-G2-0217;AP-S2-G2-0218;AP-S2-G2-0219;AP-S2-G2-0220;AP-S2-G2-0221;AP-S2-G2-0222;AP-S2-G3-0225;AP-S2-G3-0226;AP-S2-G3-0227;AP-S2-G3-0228;AP-S2-G3-0229;AP-S2-G3-0230;AP-S2-G3-0233;AP-S2-G3-0234;AP-S2-G3-0235;AP-S2-G3-0236;AP-S2-G3-0237;AP-S2-G3-0238;AP-S2-G3-0239;AP-S2-G3-0240;AP-S2-G3-0241;AP-S2-G3-0242;AP-S2-G3-0243;AP-S2-G3-0244;AP-S2-G3-0245;AP-S2-G3-0246;AP-S2-G3-0247;AP-S2-G3-0248;AP-S2-G3-0249;AP-S2-G3-0250;AP-S2-G3-0251;AP-S2-G3-0252;AP-S2-G3-0253;AP-S2-G3-0254"
+  },
+  "manual_selection": null,
+  "assumptions": [
+    "Patch controls remove only modeled CVE edges matching the exact host/CVE pair.",
+    "Block-flow controls remove only transitions matching the exact source selector, destination selector and port; zone selectors are resolved through the host inventory.",
+    "Trust and misconfiguration controls affect only the separate supporting transitions, not CVE-only MultiGraph edges.",
+    "M14 doubles the estimated time contribution of covered CVE exploit transitions and halves path likelihood once per affected path. This is an analyst modeling assumption, not measured efficacy.",
+    "M14 has scope='all-hosts' in the machine-readable input, while its description says 'all servers'. The implementation follows the explicit scope field; confirm this scope interpretation with the risk owner before operational deployment.",
+    "M18 is detection-only and has no quantified prevention effect; it is excluded from risk-minimizing portfolios but may be applied manually.",
+    "Exact optimization exhaustively enumerates every subset of controls with a quantified path-risk effect. Controls with zero modeled effect cannot improve the objective.",
+    "The objective sums ordinal path-risk scores; it is not expected monetary loss or a calibrated probability.",
+    "Risk per goal after mitigation is max residual risk among surviving paths; surviving-path counts include formal and partial-data-access paths.",
+    "Threat-treatment suggestions default to REDUCE because risk appetite, insurance terms and business constraints are not supplied."
+  ],
+  "warnings": [
+    "M14 scope ambiguity: network.json specifies scope='all-hosts', while the description says 'all servers'. The optimizer follows the explicit all-hosts scope; confirm the intended deployment scope before operational use."
+  ]
+}

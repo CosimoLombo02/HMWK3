@@ -1,0 +1,13 @@
+﻿strategy,budget_percent,budget_eur,spent_eur,goal_id,baseline_target_risk,residual_target_risk,baseline_paths,surviving_paths,prevented_paths,baseline_formal_paths,surviving_formal_paths,baseline_partial_paths,surviving_partial_paths,residual_risk_level
+GREEDY,30,74010,12500,G1,20.0,0.0,215,0,215,16,0,199,0,Low
+GREEDY,30,74010,12500,G2,10.0,0.0,7,0,7,7,0,0,0,Low
+GREEDY,30,74010,12500,G3,10.0,0.0,32,0,32,32,0,0,0,Low
+EXACT,30,74010,12500,G1,20.0,0.0,215,0,215,16,0,199,0,Low
+EXACT,30,74010,12500,G2,10.0,0.0,7,0,7,7,0,0,0,Low
+EXACT,30,74010,12500,G3,10.0,0.0,32,0,32,32,0,0,0,Low
+GREEDY,60,148020,12500,G1,20.0,0.0,215,0,215,16,0,199,0,Low
+GREEDY,60,148020,12500,G2,10.0,0.0,7,0,7,7,0,0,0,Low
+GREEDY,60,148020,12500,G3,10.0,0.0,32,0,32,32,0,0,0,Low
+EXACT,60,148020,12500,G1,20.0,0.0,215,0,215,16,0,199,0,Low
+EXACT,60,148020,12500,G2,10.0,0.0,7,0,7,7,0,0,0,Low
+EXACT,60,148020,12500,G3,10.0,0.0,32,0,32,32,0,0,0,Low
