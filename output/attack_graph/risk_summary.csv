@@ -1,0 +1,4 @@
+﻿goal_id,goal_description,paths_total,formal_paths,partial_data_paths,multigraph_paths,extended_paths,formal_multigraph_paths,formal_extended_paths,max_risk_score,target_risk,highest_risk_level,mtao_hours_of_highest_risk_path,enumeration_complete
+G1,Exfiltrate customer PII,215,16,199,14,201,0,16,20,20,Critical,2.5,True
+G2,Take over the domain,7,7,0,2,5,2,5,10,10,High,2.0,True
+G3,Read payroll and ledger,32,32,0,0,32,0,32,10,10,High,2.0,True

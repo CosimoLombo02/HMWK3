@@ -1,0 +1,50 @@
+digraph SupportingTransitions {
+  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=0.8, pad=0.3, bgcolor=white, label="ACME Retail — Supporting Trust & Misconfiguration Transitions (NOT MultiGraph CVE edges)", labelloc=t, fontsize=20, fontname=Helvetica];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#F8FAFC"];
+  edge [fontname="Helvetica", fontsize=9, style=dotted, color="#64748B"];
+  "<root,H07>" [label="<root,H07>"];
+  "<root,H08>" [label="<root,H08>"];
+  "<root,H10>" [label="<root,H10>"];
+  "<user,H10>" [label="<user,H10>"];
+  "<domain_admin,H13>" [label="<domain_admin,H13>\\nGOAL: G2"];
+  "<domain_admin,H14>" [label="<domain_admin,H14>"];
+  "<user,H16>" [label="<user,H16>"];
+  "<service_identity,H17>" [label="<service_identity,H17>"];
+  "<user,H17>" [label="<user,H17>"];
+  "<root,H18>" [label="<root,H18>"];
+  "<user,H18>" [label="<user,H18>"];
+  "<database_user,H20>" [label="<database_user,H20>"];
+  "<user,H20>" [label="<user,H20>"];
+  "<database_user,H21>" [label="<database_user,H21>\\nGOAL: G3"];
+  "<domain_admin,H26>" [label="<domain_admin,H26>"];
+  "<user,H26>" [label="<user,H26>"];
+  "<user,H17>" -> "<database_user,H20>" [label="Trust T9 (db-credentials-in-config)", color="#16834A", style=dotted, penwidth=2];
+  "<user,H10>" -> "<user,H26>" [label="MC2 authentication weakness", color="#D97706", style=dotted, penwidth=2];
+  "<root,H10>" -> "<user,H26>" [label="MC2 authentication weakness", color="#D97706", style=dotted, penwidth=2];
+  "<domain_admin,H13>" -> "<domain_admin,H14>" [label="Trust T7 (domain-admin)", color="#D97706", style=dotted, penwidth=2];
+  "<domain_admin,H13>" -> "<domain_admin,H26>" [label="Trust T8 (domain-admin)", color="#D97706", style=dotted, penwidth=2];
+  "<user,H16>" -> "<service_identity,H17>" [label="Trust T4 (ci-deploy-key)", color="#D97706", style=dotted, penwidth=2];
+  "<user,H26>" -> "<user,H18>" [label="Trust T1 (ssh-key)", color="#16834A", style=dotted, penwidth=2];
+  "<user,H26>" -> "<user,H20>" [label="Trust T2 (ssh-key)", color="#D97706", style=dotted, penwidth=2];
+  "<root,H08>" -> "<user,H26>" [label="MC2 authentication weakness", color="#D97706", style=dotted, penwidth=2];
+  "<domain_admin,H26>" -> "<user,H18>" [label="Trust T1 (ssh-key)", color="#16834A", style=dotted, penwidth=2];
+  "<domain_admin,H26>" -> "<user,H20>" [label="Trust T2 (ssh-key)", color="#D97706", style=dotted, penwidth=2];
+  "<root,H07>" -> "<user,H26>" [label="MC2 authentication weakness", color="#D97706", style=dotted, penwidth=2];
+  "<user,H18>" -> "<database_user,H21>" [label="Trust T3 (backup-agent-credentials)", color="#D97706", style=dotted, penwidth=2];
+  "<root,H18>" -> "<database_user,H21>" [label="Trust T3 (backup-agent-credentials)", color="#D97706", style=dotted, penwidth=2];
+  subgraph cluster_support_legend {
+    label="LEGEND — SUPPORTING TRANSITIONS (OUTSIDE THE MULTIGRAPH)";
+    labelloc="t"; fontsize=13; fontname="Helvetica-Bold";
+    color="#94A3B8"; style="rounded,dashed"; penwidth=1.2;
+    support_legend [shape=plaintext, margin=0, label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1">
+        <TR><TD COLSPAN="2" BGCOLOR="#F1F5F9"><B>SUPPORTING RELATIONSHIPS — NOT VULNERABILITY EXPLOITS</B></TD></TR>
+        <TR><TD ALIGN="LEFT">Trust T1–T9</TD><TD ALIGN="LEFT">Declared credential, key or privilege relationship.</TD></TR>
+        <TR><TD ALIGN="LEFT">Misconfiguration MC*</TD><TD ALIGN="LEFT">Declared authentication/default-credential weakness.</TD></TR>
+        <TR><TD><FONT COLOR="#16834A"><B>······▶</B></FONT></TD><TD ALIGN="LEFT">SUPPORTED: service/port and firewall evidence match.</TD></TR>
+        <TR><TD><FONT COLOR="#D97706"><B>······▶</B></FONT></TD><TD ALIGN="LEFT">CONDITIONAL: declared relationship lacks complete technical corroboration.</TD></TR>
+        <TR><TD COLSPAN="2" ALIGN="LEFT">These links are kept outside the professor-defined CVE MultiGraph and are included only in extended risk-path analysis.</TD></TR>
+      </TABLE>
+    >];
+  }
+}
