@@ -116,7 +116,7 @@ python script/AG.py
 - `attack_graph.png`: primary graph highlighting the top three MultiGraph paths.
 - `top_three_risk_paths.png`: top three paths from the extended risk analysis.
 
-The script also generates supplementary tables, DOT files and diagrams. Graphviz must be available to render the PNG files. The default enumeration limits are 10 hops and 500 paths per scenario/goal pair. The extended risk analysis includes partial G1 access; the report distinguishes this from formal goal attainment.
+Graphviz must be available to render the PNG files. DOT files are temporary and are not exported. The default enumeration limits are 10 hops and 500 paths per scenario/goal pair. The extended risk analysis includes partial G1 access; the report distinguishes this from formal goal attainment.
 
 ## Task 5 – MITIGATE (`MITIGATE.py`)
 
@@ -141,8 +141,6 @@ python script/MITIGATE.py
 - `critical_edge_analysis.csv` and `critical_vulnerability_analysis.csv`: critical dependencies.
 - `cvss_priority_comparison.csv`: CVSS and mitigation-priority comparison.
 - `task2_residual_threats.csv`: residual threats and proposed treatment.
-
-The script also generates supplementary tables, summaries and charts.
 
 To evaluate a manually selected subset of controls instead of the default optimization, for example:
 

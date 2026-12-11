@@ -9,6 +9,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -24,10 +25,7 @@ DEFAULT_RULES = ROOT / "data/stride_cve_rules.json"
 
 LIKELIHOOD = {"SUPPORTED": 4, "CONDITIONAL": 2}
 
-# Analyst-assigned planning estimates (hours per transition). The supplied
-# ACME JSON does not contain measured exploit-time observations. These values
-# are explicit assumptions used only to estimate path MTAO; they are not
-# empirical measurements or vendor exploit-time claims.
+# Assumed transition times (hours), not measured exploit times.
 MTAO_HOURS_BY_TRANSITION = {
     "remote": 2.0,
     "local": 1.0,
@@ -38,20 +36,9 @@ HOST_EXEC_PRIVILEGES = {"user", "root", "domain_admin"}
 PRIVILEGE_ORDER = {"none": 0, "database_user": 1, "service_identity": 1,
                    "user": 2, "root": 3, "domain_admin": 3}
 
-# Explicit analyst mapping from a CVE's documented effect to the postcondition
-# used by the privilege-state graph. This mapping is intentionally separate
-# from the host account inventory: the presence of a root account never proves
-# that an exploit grants root.
-#
-# "privilege" values are the state acquired on the target host:
-#   user            = host-level non-administrative code execution
-#   root            = host-level administrative/SYSTEM-equivalent access
-#   domain_admin    = domain-level administration (not an OS shell assertion)
-#   database_user   = database identity only; not host-level code execution
-#   service_identity= application/service identity only; not an OS shell
-#
-# Non-privilege-disclosure vulnerabilities are documented separately and are
-# not converted into privilege-escalation edges.
+# Map CVE effects to acquired privileges; host accounts do not imply exploit privileges.
+# root includes SYSTEM; domain_admin is domain-level access only.
+# Database/service identities and disclosure alone do not grant OS execution.
 CVE_OUTCOMES: dict[str, dict[str, Any]] = {
     "CVE-2021-41773": {
         "category": "E", "privilege": "user", "scope": "host",
@@ -222,8 +209,7 @@ def _trust_matches(fw_by_pair: dict[tuple[str, str], list[dict[str, Any]]],
         candidates = [s for s in target_services
                       if str(s.get("name", "")).casefold() in {"mysql", "postgres", "postgresql"}]
     elif "backup-agent" in trust_type:
-        # The input does not declare the backup agent's application protocol.
-        # Do not infer a database protocol from the word "backup".
+        # Backup agent protocol is unspecified.
         candidates = []
     elif "ci-deploy" in trust_type:
         candidates = [s for s in target_services if int(s.get("port", 0)) in {22, 443, 8080}]
@@ -430,8 +416,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
                                rule_id: str | None, status: str, mode: str,
                                preconditions: dict[str, Any], postconditions: dict[str, Any],
                                scenario_id: str) -> str:
-        # Include the CVE and rule in the identity. Parallel edges between the
-        # same pair of state nodes are intentionally retained (MultiGraph).
+        # Preserve parallel edges for distinct CVEs and rules.
         key = (source, target, cve, rule_id, port, mode)
         if key in edge_key_to_id:
             edge_id = edge_key_to_id[key]
@@ -515,8 +500,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
             is_external = current_host == "INTERNET"
             can_pivot = current_privilege in HOST_EXEC_PRIVILEGES
 
-            # 1. Vulnerability-based transitions: the ONLY edges in the
-            #  primary MultiGraph.
+            # 1. CVE transitions form the primary MultiGraph.
             if can_pivot:
                 local_host = hosts[current_host]
                 for vuln in local_host.get("vulnerabilities", []):
@@ -533,8 +517,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
                         continue
                     if current_privilege != "user":
                         continue
-                    # Local exploit requires a host-level user state on the
-                    # same host; database_user/service_identity never qualifies.
+                    # Local escalation requires same-host user access.
                     target_privilege = str(outcome["privilege"])
                     if target_privilege not in {"root", "domain_admin"}:
                         continue
@@ -559,8 +542,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
                     if target_id not in expanded:
                         queue.append((target_id, depth + 1))
 
-            # Remote exploitation is possible from an external actor or a
-            # host-level execution state. Data-only/service-only states cannot pivot.
+            # Remote exploits require external or host-level execution access.
             if is_external or can_pivot:
                 source_host = "INTERNET" if is_external else current_host
                 for target_host, target in hosts.items():
@@ -590,9 +572,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
                         base_status = next((r.get("feasibility") for r in threat_rows
                                             if r.get("feasibility") in {"SUPPORTED", "CONDITIONAL"}), None)
                         if base_status is None:
-                            # A direct source-to-service firewall match is known,
-                            # but STRIDE may have deferred because no initial
-                            # scenario controlled the source at the time of its run.
+                            # Firewall access may be valid even when STRIDE deferred the threat.
                             base_status = "CONDITIONAL"
                         edge_status = _edge_risk_status(base_status, outcome, rule)
                         target_privilege = str(outcome["privilege"])
@@ -614,8 +594,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
                         if target_id not in expanded:
                             queue.append((target_id, depth + 1))
 
-            # 2. Supporting transitions are retained separately; they are not
-            # vulnerability edges and therefore are not members of the MultiGraph.
+            # 2. Keep non-CVE supporting transitions separate.
             if can_pivot:
                 source_host = current_host
                 # Explicit authentication misconfigurations.
@@ -651,8 +630,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
                         if target_id not in expanded:
                             queue.append((target_id, depth + 1))
 
-                # Trust/credential relationships require source privilege and
-                # are not added to the primary vulnerability MultiGraph.
+                # Trust transitions require source privileges.
                 for trust in network["network"].get("trust_relations", []):
                     if trust.get("from_host") != source_host:
                         continue
@@ -797,8 +775,7 @@ def build_model(network: dict[str, Any], loader_graph: dict[str, Any], stride_ro
 
     path_enumeration_seconds = time.perf_counter() - path_enumeration_started
 
-    # Rank paths first by descending ordinal risk, then by shorter MTAO, then
-    # by stronger evidence. Rankings are deterministic for reproducibility.
+    # Rank by descending risk, shorter MTAO and stronger evidence; break ties deterministically.
     def path_rank_key(p: dict[str, Any]) -> tuple[Any, ...]:
         confidence_rank = 0 if p["confidence"] == "SUPPORTED" else 1
         return (-p["risk_score"], p["mtao_hours"], confidence_rank, p["goal_id"], p["scenario_id"], p["id"])
@@ -1303,45 +1280,20 @@ def render_top_three_risk_paths_dot(model: dict[str, Any], output_dir: Path) -> 
 
 
 def render_all_graphs(model: dict[str, Any], output_dir: Path) -> dict[str, Path | None]:
-    outputs: dict[str, Path | None] = {}
+    outputs: dict[str, Path | None] = {"png": None, "top_three_risk_paths_png": None}
     dot_bin = shutil.which("dot")
-    main_dot = _render_graph_dot(model, output_dir)
-    outputs["dot"] = main_dot
-    if dot_bin:
-        main_png = output_dir / "attack_graph.png"
-        subprocess.run([dot_bin, "-Tpng", str(main_dot), "-o", str(main_png)], check=True)
-        outputs["png"] = main_png
-    else:
-        outputs["png"] = None
-
-    for scenario in model["scenarios"]:
-        sid = scenario["id"]
-        dot_path = _render_graph_dot(model, output_dir, scenario_id=sid)
-        outputs[f"{sid}_dot"] = dot_path
-        if dot_bin:
-            png_path = output_dir / f"attack_graph_{sid}.png"
+    if not dot_bin:
+        return outputs
+    # Keep Graphviz source files temporary; only the two required images are exported.
+    with tempfile.TemporaryDirectory() as tmp:
+        for key, source, name in (
+            ("png", _render_graph_dot, "attack_graph.png"),
+            ("top_three_risk_paths_png", render_top_three_risk_paths_dot, "top_three_risk_paths.png"),
+        ):
+            dot_path = source(model, Path(tmp))
+            png_path = output_dir / name
             subprocess.run([dot_bin, "-Tpng", str(dot_path), "-o", str(png_path)], check=True)
-            outputs[f"{sid}_png"] = png_path
-        else:
-            outputs[f"{sid}_png"] = None
-
-    support_dot = render_supporting_dot(model, output_dir)
-    outputs["supporting_dot"] = support_dot
-    if dot_bin:
-        support_png = output_dir / "supporting_transitions.png"
-        subprocess.run([dot_bin, "-Tpng", str(support_dot), "-o", str(support_png)], check=True)
-        outputs["supporting_png"] = support_png
-    else:
-        outputs["supporting_png"] = None
-    outputs["legend_png"] = render_legend_png(output_dir)
-    top3_dot = render_top_three_risk_paths_dot(model, output_dir)
-    outputs["top_three_risk_paths_dot"] = top3_dot
-    if dot_bin:
-        top3_png = output_dir / "top_three_risk_paths.png"
-        subprocess.run([dot_bin, "-Tpng", str(top3_dot), "-o", str(top3_png)], check=True)
-        outputs["top_three_risk_paths_png"] = top3_png
-    else:
-        outputs["top_three_risk_paths_png"] = None
+            outputs[key] = png_path
     return outputs
 
 
@@ -1368,8 +1320,7 @@ def run(network_path: Path = DEFAULT_NETWORK, loader_dir: Path = DEFAULT_LOADER,
 
     network = load_json(network_path)
     loader_graph = load_json(loader_dir / "graph_model.json")
-    # Recompute STRIDE evidence from the checked source inputs; do not rely on
-    # extra, synthetic fields in the exported STRIDE CSV.
+    # Recompute STRIDE evidence from validated inputs.
     sys.path.insert(0, str(ROOT / "script"))
     import stride  # type: ignore
     data, checked_graph, _audit, rules, _fingerprints = stride.checked_inputs(network_path, loader_dir, DEFAULT_RULES)
@@ -1392,44 +1343,18 @@ def run(network_path: Path = DEFAULT_NETWORK, loader_dir: Path = DEFAULT_LOADER,
                    "mtao", "mtao_hours", "risk_rank_global", "risk_rank_within_goal",
                    "confidence", "preconditions"]
     write_csv(output_dir / "attack_paths.csv", path_fields, [_csv_path_row(p) for p in model["attack_paths"]])
-    write_csv(output_dir / "multigraph_paths.csv", path_fields, [_csv_path_row(p) for p in model["multigraph_paths"]])
-
-    top_fields = list(path_fields)
-    write_csv(output_dir / "top_three_risk_paths.csv", top_fields,
-              [_csv_path_row(p) for p in model["top_three_paths"]])
-    write_csv(output_dir / "top_three_multigraph_paths.csv", top_fields,
-              [_csv_path_row(p) for p in model["top_three_multigraph_paths"]])
-
     summary_fields = ["goal_id", "goal_description", "paths_total", "formal_paths", "partial_data_paths",
                       "multigraph_paths", "extended_paths", "formal_multigraph_paths", "formal_extended_paths",
                       "max_risk_score", "target_risk", "highest_risk_level",
                       "mtao_hours_of_highest_risk_path", "enumeration_complete"]
     write_csv(output_dir / "risk_summary.csv", summary_fields, model["goal_summary"])
 
-    support_fields = ["id", "source", "target", "kind", "reference", "label", "source_host", "target_host",
-                      "port", "firewall_rule_id", "status", "scenario_ids", "note"]
-    support_rows = [{**e, "scenario_ids": ";".join(e["scenario_ids"])} for e in model["supporting_transitions"]]
-    write_csv(output_dir / "supporting_transitions.csv", support_fields, support_rows)
-
-    nonpriv_fields = ["host_id", "cve", "service", "effect", "reason_not_a_multigraph_edge", "source"]
-    write_csv(output_dir / "non_privilege_effects.csv", nonpriv_fields, model["non_privilege_effects"])
-
-    legend_md = output_dir / "attack_graph_legend.md"
-    legend_md.write_text(_legend_markdown(model), encoding="utf-8")
     render_outputs = render_all_graphs(model, output_dir)
 
     model["computation_metrics"]["total_execution_seconds"] = round(time.perf_counter() - run_started, 6)
-    model["computation_metrics"]["includes_graphviz_rendering"] = True
+    model["computation_metrics"]["includes_graphviz_rendering"] = all(render_outputs.values())
     model["computation_metrics"]["measured_with"] = "time.perf_counter()"
     write_json(output_dir / "attack_graph.json", model)
-    write_json(output_dir / "computation_metrics.json", model["computation_metrics"] | {
-        "path_enumeration_complete": model["path_enumeration"]["complete"],
-        "truncated_scenario_goals": model["path_enumeration"]["truncated_scenario_goals"],
-        "path_counts": {
-            "all_risk_paths": len(model["attack_paths"]),
-            "pure_multigraph_paths": len(model["multigraph_paths"]),
-        },
-    })
     write_csv(output_dir / "computation_metrics.csv",
               ["graph_construction_seconds", "path_enumeration_seconds", "build_model_seconds",
                "total_execution_seconds", "includes_graphviz_rendering", "path_enumeration_complete",
@@ -1456,18 +1381,14 @@ def run(network_path: Path = DEFAULT_NETWORK, loader_dir: Path = DEFAULT_LOADER,
               f"max risk={row['max_risk_score']}")
     print(f"  JSON: {output_dir / 'attack_graph.json'}")
     print(f"  Paths CSV: {output_dir / 'attack_paths.csv'}")
-    print(f"  Pure graph paths CSV: {output_dir / 'multigraph_paths.csv'}")
-    print(f"  Supporting transitions CSV: {output_dir / 'supporting_transitions.csv'}")
-    print(f"  Top 3 risk paths CSV:       {output_dir / 'top_three_risk_paths.csv'}")
-    print(f"  Top 3 MultiGraph paths CSV: {output_dir / 'top_three_multigraph_paths.csv'}")
-    print(f"  Computation metrics:        {output_dir / 'computation_metrics.json'}")
-    print(f"  Legend: {legend_md}")
-    for key in ("png", "S1_png", "S2_png", "supporting_png", "legend_png", "top_three_risk_paths_png"):
+    print(f"  Risk summary: {output_dir / 'risk_summary.csv'}")
+    print(f"  Computation metrics: {output_dir / 'computation_metrics.csv'}")
+    for key in ("png", "top_three_risk_paths_png"):
         value = render_outputs.get(key)
         if value:
             print(f"  {key}: {value}")
     if not shutil.which("dot"):
-        print("  WARNING: Graphviz 'dot' not found; DOT files were generated but PNG rendering was skipped.")
+        print("  WARNING: Graphviz 'dot' not found; PNG rendering was skipped.")
     if model["warnings"]:
         print(f"  Warnings: {len(model['warnings'])}")
         for warning in model["warnings"]:

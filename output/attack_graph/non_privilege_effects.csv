@@ -1,5 +1,0 @@
-﻿host_id,cve,service,effect,reason_not_a_multigraph_edge,source
-H04,CVE-2019-11510,https,Pre-authentication arbitrary file disclosure in the VPN appliance; potentially exposes sensitive configuration or credential material.,VPN arbitrary-file disclosure; credential recovery/reuse is not established as a privilege transition.,https://nvd.nist.gov/vuln/detail/cve-2019-11510
-H05,CVE-2011-2523,ftp,A compromised distribution of vsftpd 2.3.4 contains a backdoor.,Backdoor/RCE is deferred because the compromised build and required secondary listener are not established by the input model.,https://nvd.nist.gov/vuln/detail/cve-2011-2523
-H26,CVE-2018-15473,ssh,OpenSSH account-name enumeration exposes identity information.,SSH account-name enumeration; it does not provide authenticated access or a privilege transition.,https://nvd.nist.gov/vuln/detail/cve-2018-15473
-H27,CVE-2021-43798,http,Grafana directory traversal may disclose files accessible to the application.,Grafana directory traversal/file disclosure; no host privilege transition is established.,https://grafana.com/blog/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/

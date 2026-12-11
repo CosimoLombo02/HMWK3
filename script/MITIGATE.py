@@ -711,80 +711,6 @@ def _cvss_comparison_rows(cvss_rows: list[dict[str, str]], vuln_criticality: lis
     return out
 
 
-def _build_report(network: dict[str, Any], graph: dict[str, Any], portfolios: list[dict[str, Any]],
-                  threat_rows: list[dict[str, Any]], critical_edges: list[dict[str, Any]],
-                  critical_vulns: list[dict[str, Any]], total_cost: int) -> str:
-    lines = [
-        "# Step 5 — Mitigation application and budget optimization", "",
-        "## Scope and model", "",
-        "MITIGATE applies preventive controls to the Step 4 path model. Patch controls remove matching (host, CVE) edges; flow controls remove transitions matching source, destination and port; trust and misconfiguration controls remove their corresponding supporting transitions. M14 increases MTAO and lowers likelihood as specified below. M18 is detection-only and has no quantified preventive risk effect in the supplied model.", "",
-        f"Total mitigation-cost universe: **€{total_cost:,}**. Budget 30%: **€{round(total_cost * 0.30):,}**. Budget 60%: **€{round(total_cost * 0.60):,}**.", "",
-        "## Optimization methodology", "",
-        "The greedy baseline repeatedly selects the control with the highest current marginal reduction in the sum of residual path-risk scores per euro spent. The exact method exhaustively evaluates all subsets of preventive controls with a quantified effect. Detection-only M18 is excluded from that risk-minimization search because the supplied model assigns it no path-feasibility or quantitative risk effect. Ties are resolved by fewer surviving paths, lower spend and fewer controls. The exact search reports the number of subsets considered and feasible under each budget in `portfolio_comparison.csv`.", "",
-        "The Step 4 risk model defines path risk as the path likelihood score multiplied by target-host impact. Likelihood is an ordinal evidence score (SUPPORTED=4, CONDITIONAL=2), not a calibrated probability; impact is host criticality on a 1–5 scale. MTAO is the sum of analyst-assigned mean transition-time estimates along a path (remote=2.0 h, local=1.0 h, trust=0.5 h, misconfiguration=1.0 h). MTAO is reported separately from risk; it is not itself a probability or a financial-loss measure.", "",
-        "The optimization objective is a decision-support sum of ordinal path-risk scores, not expected monetary loss. For each goal, target risk after mitigation is the maximum residual path risk among surviving paths. A prevented path has residual risk zero. M14 multiplies the time contributions of covered CVE exploit edges by its declared factor and divides path likelihood by that factor once per affected path; this is a scenario assumption, not empirical EDR efficacy.", "",
-        "## Portfolio comparison", "",
-        "| Budget | Method | Spent | Aggregate path risk reduction | Surviving paths | Selected controls |", "|---:|---|---:|---:|---:|---|",
-    ]
-    for p in portfolios:
-        lines.append(f"| {p['budget_percent']}% (€{p['budget_eur']:,}) | {p['strategy']} | €{p['spent_eur']:,} | {p['aggregate_risk_reduction_percent']:.1f}% | {p['surviving_paths']} / {p['baseline_paths']} | {', '.join(p['selected_ids']) or '—'} |")
-    lines += ["", "## Before-and-after risk by goal", "", "| Budget | Method | Goal | Baseline target risk | Residual target risk | Surviving paths | Budget spent |", "|---:|---|---|---:|---:|---:|---:|"]
-    for p in portfolios:
-        for goal in p["goal_results"]:
-            lines.append(f"| {p['budget_percent']}% | {p['strategy']} | {goal['goal_id']} | {goal['baseline_target_risk']:.2f} | {goal['residual_target_risk']:.2f} | {goal['surviving_paths']} / {goal['baseline_paths']} | €{p['spent_eur']:,} |")
-    exact_rows = [p for p in portfolios if p["strategy"] == "EXACT"]
-    if exact_rows:
-        lines += ["", "## Exact-search completeness", ""]
-        for p in exact_rows:
-            lines.append(f"- **{p['budget_percent']}% budget:** {p.get('exact_subsets_considered', 0)} subsets evaluated; {p.get('exact_feasible_subsets', 0)} within budget; optimizer time {p['optimization_seconds']:.6f} seconds.")
-    lines += ["", "## Critical edge and vulnerability", ""]
-    if critical_edges:
-        e = critical_edges[0]
-        lines.append(f"The single most path-central edge is **{e['edge_id']} — {e['label']}**, which appears in **{e['paths_broken_if_removed']}** enumerated paths. Its type is `{e['edge_kind']}`. This is path centrality in the current enumerated graph, not proof of exploit probability or a claim that operational removal is safe.")
-    if critical_vulns:
-        v = critical_vulns[0]
-        lines.append(f"The most path-central vulnerability is **{v['cve']} on {v['target_host']}**, appearing in **{v['paths_broken_if_all_edges_removed']}** paths when all of its modeled exploit edges are removed.")
-    lines += ["", "## Why the highest CVSS is not automatically the best first patch", "",
-              "CVSS is a severity measure for a vulnerability's technical characteristics; it is not the same as organization-specific risk. Patch priority also depends on whether the vulnerability appears on paths to the defined goals, the impact of those goals, the vulnerability's position in those paths, and remediation cost. In this network, CVE-2021-44228 on H19 has NVD CVSS v3.1 10.0 but appears in zero enumerated paths to G1–G3. By contrast, CVE-2017-5638 on H17 has NVD CVSS v3.1 9.8, appears in many G1 paths, and has a matching €5,000 patch control M06. This does not mean H19 should remain unpatched: it means the next remediation decision should combine CVSS with asset relevance, path coverage and cost. NVD explicitly states that CVSS is not a measure of risk; reference scores and URLs are in `cvss_priority_comparison.csv`.", "",
-              "## Task 2 residual-threat coverage and treatments", ""]
-    if threat_rows:
-        portfolio_keys = sorted({(r["strategy"], int(r["budget_percent"])) for r in threat_rows})
-        for strategy, pct in portfolio_keys:
-            subset = [r for r in threat_rows if r["strategy"] == strategy and int(r["budget_percent"]) == pct]
-            counts = Counter(r["coverage_status"] for r in subset)
-            uncovered = [r for r in subset if r["coverage_status"] == "NO_DIRECT_PREVENTIVE_CONTROL"]
-            categories = Counter(r["stride_category"] for r in uncovered)
-            lines.append(f"- **{pct}% {strategy}:** {counts.get('DIRECT_PREVENTIVE_CONTROL_SELECTED', 0)} direct preventive, "
-                         f"{counts.get('INDIRECT_OR_PARTIAL_CONTROL_SELECTED', 0)} indirect/partial, "
-                         f"{counts.get('CONTROL_AVAILABLE_NOT_SELECTED', 0)} available but not selected, "
-                         f"{len(uncovered)} without a direct preventive control.")
-            if categories:
-                lines.append("  Less-covered STRIDE categories: " + ", ".join(f"{k} ({v})" for k, v in categories.most_common()) + ".")
-        lines.append("Recommended treatment for uncovered threats is **REDUCE** because the input does not provide risk appetite, insurance terms or business-continuity constraints that would justify accepting, transferring or avoiding the exposure. The CSV proposes category-specific controls: tamper-evident logging for Repudiation; DDoS protection, rate limiting and redundancy for Denial of Service; phishing-resistant MFA and mutual authentication for Spoofing; patching, least privilege, segmentation and encryption for Information Disclosure/Tampering/Elevation of Privilege. Transfer (e.g. cyber-insurance) may complement but does not replace technical risk reduction; acceptance requires explicit risk-owner approval.")
-    lines += [
-        "",
-        "## Important input caveats", "",
-        "- The JSON mitigation descriptions and target lists are authoritative. M12 lists T6, T9 and T4; it does not list T8. The optimizer does not silently expand M12 to T8.",
-        "- M10/M11/M13 block only the exact flow selectors and ports in `network.json`.",
-        "- M14 has an input-scope ambiguity: its description says 'all servers', while the machine-readable scope is 'all-hosts'. The implementation follows the explicit scope field and flags this for confirmation before operational deployment.",
-        "- M18 is detection-only and has no quantified reduction in attack-path feasibility or risk in this implementation.",
-        "- `cvss_priority_comparison.csv` contains a small, sourced NVD reference set for comparison; it is not a complete CVSS inventory. The local network and mapping files do not themselves contain CVSS scores.",
-        "- A zero residual path-risk score means no currently enumerated path remains under the modeled controls. It does not mean organizational residual risk is zero: uncovered Task 2 threats, unmodeled dependencies and operational failures remain.",
-        "- Results inherit the completeness limits and assumptions of the Step 4 attack-path enumeration.",
-        "",
-        "## References",
-        "",
-        "- NVD, CVE-2021-44228 (CVSS v3.1 Base Score 10.0): https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
-        "- NVD, CVE-2017-5638 (CVSS v3.1 Base Score 9.8): https://nvd.nist.gov/vuln/detail/CVE-2017-5638",
-        "- NVD, CVE-2011-2523 (CVSS v3.1 Base Score 9.8): https://nvd.nist.gov/vuln/detail/CVE-2011-2523",
-        "- NVD, CVE-2019-0708 (CVSS v3.1 Base Score 9.8): https://nvd.nist.gov/vuln/detail/CVE-2019-0708",
-        "- NVD, CVE-2022-26134 (CVSS v3.1 Base Score 9.8): https://nvd.nist.gov/vuln/detail/CVE-2022-26134",
-        "- NVD, Vulnerability Metrics / CVSS: https://nvd.nist.gov/vuln-metrics/cvss",
-        "",
-    ]
-    return "\n".join(lines)
-
-
 def run(network_path: Path = DEFAULT_NETWORK, graph_path: Path = DEFAULT_GRAPH,
         threats_path: Path = DEFAULT_THREATS, cvss_path: Path = DEFAULT_CVSS,
         output_dir: Path = DEFAULT_OUTPUT, budget_percents: tuple[int, ...] = (30, 60),
@@ -837,8 +763,7 @@ def run(network_path: Path = DEFAULT_NETWORK, graph_path: Path = DEFAULT_GRAPH,
             portfolio_evaluations[(percent, method)] = evaluation
             optimizer_records[(percent, method)] = optimizer
 
-    # Optional arbitrary mitigation subset for the explicit 
-    # Optional arbitrary mitigation subset for the explicit apply-any-subset requirement.
+    # Evaluate an optional user-selected mitigation subset.
     manual_result = None
     if manual_selection is not None:
         unknown = set(manual_selection) - set(mitigation_by_id)
@@ -860,8 +785,6 @@ def run(network_path: Path = DEFAULT_NETWORK, graph_path: Path = DEFAULT_GRAPH,
     overview_rows = []
     goal_rows = []
     selected_rows = []
-    residual_rows = []
-    coverage_rows = []
     for p in portfolio_rows:
         key = (p["budget_percent"], p["strategy"].lower())
         evaluation = portfolio_evaluations[key]
@@ -894,22 +817,6 @@ def run(network_path: Path = DEFAULT_NETWORK, graph_path: Path = DEFAULT_GRAPH,
                 "cost_eur": int(m["cost"]), "effect_kind": effect["effect_kind"],
                 "affected_edge_count": effect["affected_edge_count"], "rationale": effect["rationale"],
             })
-        for r in evaluation["path_results"]:
-            residual_rows.append({"strategy": p["strategy"], "budget_percent": p["budget_percent"],
-                                  "budget_eur": p["budget_eur"], "spent_eur": p["spent_eur"], **r})
-
-    for mid, effect in effects.items():
-        edge_ids = set(effect["affected_edge_ids"])
-        affected_paths = [p for p in path_rows if edge_ids.intersection(p["steps"])]
-        coverage_rows.append({
-            "mitigation_id": mid, "name": effect["name"], "type": effect["type"],
-            "cost_eur": effect["cost_eur"], "effect_kind": effect["effect_kind"],
-            "affected_edge_count": effect["affected_edge_count"],
-            "affected_path_count": len(affected_paths),
-            "affected_goal_ids": ";".join(sorted({p["goal_id"] for p in affected_paths})),
-            "rationale": effect["rationale"],
-        })
-
     threat_portfolios = [{"strategy": p["strategy"], "budget_percent": p["budget_percent"],
                           "selected_ids": p["selected_ids"]} for p in portfolio_rows]
     threat_rows = _threat_coverage_rows(threats, network, graph, threat_portfolios) if threats else []
@@ -957,7 +864,6 @@ def run(network_path: Path = DEFAULT_NETWORK, graph_path: Path = DEFAULT_GRAPH,
         )
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    write_json(output_dir / "mitigation_results.json", result)
     write_csv(output_dir / "portfolio_comparison.csv",
               ["strategy", "budget_percent", "budget_eur", "spent_eur", "unused_budget_eur",
                "aggregate_baseline_path_risk", "aggregate_residual_path_risk", "aggregate_risk_reduction_percent",
@@ -971,14 +877,6 @@ def run(network_path: Path = DEFAULT_NETWORK, graph_path: Path = DEFAULT_GRAPH,
     write_csv(output_dir / "selected_mitigations.csv",
               ["strategy", "budget_percent", "budget_eur", "spent_eur", "mitigation_id", "name", "type",
                "cost_eur", "effect_kind", "affected_edge_count", "rationale"], selected_rows)
-    write_csv(output_dir / "residual_path_risk.csv",
-              ["strategy", "budget_percent", "budget_eur", "spent_eur", "path_id", "scenario_id", "goal_id",
-               "goal_status", "path_model", "survives", "treatment", "blocking_mitigations",
-               "baseline_likelihood", "residual_likelihood", "impact", "baseline_risk", "residual_risk",
-               "baseline_mtao_hours", "residual_mtao_hours", "m14_applied"], residual_rows)
-    write_csv(output_dir / "mitigation_coverage.csv",
-              ["mitigation_id", "name", "type", "cost_eur", "effect_kind", "affected_edge_count",
-               "affected_path_count", "affected_goal_ids", "rationale"], coverage_rows)
     write_csv(output_dir / "critical_edge_analysis.csv",
               ["edge_id", "edge_kind", "label", "cve", "trust_id", "misconfiguration_id", "source", "target",
                "source_host", "target_host", "paths_broken_if_removed", "affected_goals", "recommendation"], edge_rows)
@@ -993,19 +891,7 @@ def run(network_path: Path = DEFAULT_NETWORK, graph_path: Path = DEFAULT_GRAPH,
               ["host_id", "host_name", "cve", "cvss_version", "cvss_base_score", "severity",
                "goal_paths_affected", "matching_patch_mitigations", "nvd_url"], cvss_comparison)
 
-    report_text = _build_report(network, graph, portfolio_rows, threat_rows, edge_rows, critical_vulns, total_cost)
-    (output_dir / "step5_results.md").write_text(report_text, encoding="utf-8")
-    chart_paths = _render_charts(portfolio_rows, goal_rows, edge_rows, output_dir)
     elapsed_total = time.perf_counter() - run_start
-    metrics = {
-        "total_execution_seconds": round(elapsed_total, 6),
-        "path_count_evaluated": len(path_rows),
-        "exact_subset_count_per_budget": max((p.get("exact_subsets_considered") or 0 for p in portfolio_rows), default=0),
-        "optimizers": [{"strategy": p["strategy"], "budget_percent": p["budget_percent"],
-                        "optimization_seconds": p["optimization_seconds"]} for p in portfolio_rows],
-        "charts": chart_paths,
-    }
-    write_json(output_dir / "mitigation_computation_metrics.json", metrics)
 
     print("MITIGATE completed successfully")
     print(f"  Mitigation cost universe: €{total_cost:,}")
@@ -1028,66 +914,6 @@ def run(network_path: Path = DEFAULT_NETWORK, graph_path: Path = DEFAULT_GRAPH,
         for warning in result["warnings"]:
             print(f"    - {warning}")
     return result
-
-
-def _render_charts(portfolios: list[dict[str, Any]], goal_rows: list[dict[str, Any]],
-                   critical_edges: list[dict[str, Any]], output_dir: Path) -> list[str]:
-    try:
-        import matplotlib.pyplot as plt
-    except Exception:
-        return []
-    generated = []
-    goal_ids = sorted({r["goal_id"] for r in goal_rows})
-    labels, values = [], []
-    for goal_id in goal_ids:
-        baseline = next((r["baseline_target_risk"] for r in goal_rows if r["goal_id"] == goal_id), 0)
-        labels.append(f"{goal_id}\nBefore")
-        values.append(float(baseline))
-        for budget in (30, 60):
-            for strategy in ("GREEDY", "EXACT"):
-                row = next((r for r in goal_rows if r["goal_id"] == goal_id and r["budget_percent"] == budget and r["strategy"] == strategy), None)
-                if row:
-                    labels.append(f"{goal_id}\n{budget}% {strategy.title()}")
-                    values.append(float(row["residual_target_risk"]))
-    fig, ax = plt.subplots(figsize=(max(10, len(labels) * 0.65), 5))
-    ax.bar(range(len(labels)), values)
-    ax.set_xticks(range(len(labels)), labels, rotation=35, ha="right")
-    ax.set_ylabel("Maximum residual path-risk score")
-    ax.set_title("Risk per goal — before and after mitigation portfolios")
-    ax.grid(axis="y", alpha=0.25)
-    fig.tight_layout()
-    path = output_dir / "risk_by_goal_before_after.png"
-    fig.savefig(path, dpi=180)
-    plt.close(fig)
-    generated.append(path.name)
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-    x_labels = [f"{p['budget_percent']}% {p['strategy']}" for p in portfolios]
-    reduction = [p["aggregate_risk_reduction_percent"] for p in portfolios]
-    ax.bar(x_labels, reduction)
-    ax.set_ylabel("Aggregate path-risk reduction (%)")
-    ax.set_title("Greedy vs exact — path-risk reduction")
-    ax.grid(axis="y", alpha=0.25)
-    fig.tight_layout()
-    path = output_dir / "greedy_vs_exact.png"
-    fig.savefig(path, dpi=180)
-    plt.close(fig)
-    generated.append(path.name)
-
-    top = critical_edges[:10]
-    if top:
-        fig, ax = plt.subplots(figsize=(9, 5))
-        ax.barh([r["edge_id"] + " " + r["label"][:28] for r in reversed(top)],
-                [int(r["paths_broken_if_removed"]) for r in reversed(top)])
-        ax.set_xlabel("Distinct enumerated paths containing edge")
-        ax.set_title("Most path-central edges (single-edge removal analysis)")
-        ax.grid(axis="x", alpha=0.25)
-        fig.tight_layout()
-        path = output_dir / "critical_edges.png"
-        fig.savefig(path, dpi=180)
-        plt.close(fig)
-        generated.append(path.name)
-    return generated
 
 
 def apply_any_subset(network: dict[str, Any], graph: dict[str, Any], selected_ids: list[str],

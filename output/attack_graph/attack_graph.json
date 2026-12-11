@@ -19753,13 +19753,13 @@
     "max_paths_per_scenario_goal": 500,
     "complete": true,
     "truncated_scenario_goals": [],
-    "path_enumeration_seconds": 0.006999
+    "path_enumeration_seconds": 0.002935
   },
   "computation_metrics": {
-    "graph_construction_seconds": 0.004343,
-    "path_enumeration_seconds": 0.006999,
-    "build_model_seconds": 0.015709,
-    "total_execution_seconds": 2.440801,
+    "graph_construction_seconds": 0.001599,
+    "path_enumeration_seconds": 0.002935,
+    "build_model_seconds": 0.006998,
+    "total_execution_seconds": 0.789055,
     "includes_graphviz_rendering": true,
     "measured_with": "time.perf_counter()"
   },
@@ -19938,7 +19938,7 @@
     "T8: domain-admin trust is declared but its destination service/port and firewall evidence are not fully corroborated; retained as a conditional supporting transition when reachable."
   ],
   "inputs": {
-    "network": "/home/cosim/lab_ml/SG/HMWK3/data/network.json",
+    "network": "/home/simonedigregorio/Documents/HMWK3/data/network.json",
     "loader_graph": "output/loader/graph_model.json",
     "stride_rules": "data/stride_cve_rules.json",
     "mapping": "output/mapper/mapping_table.csv"

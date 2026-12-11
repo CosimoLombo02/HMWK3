@@ -252,16 +252,19 @@ class AttackGraphTests(unittest.TestCase):
                 self.network_path, self.loader_dir, ROOT / "output/stride",
                 self.mapper_dir, output, max_hops=10, max_paths_per_goal=500,
             )
-            metrics = attack_graph.load_json(output / "computation_metrics.json")
-            self.assertGreater(metrics["total_execution_seconds"], 0)
-            self.assertTrue(metrics["path_enumeration_complete"])
-            self.assertEqual(metrics["path_counts"]["all_risk_paths"], len(model["attack_paths"]))
-            for name in (
-                "attack_graph.png", "attack_graph_legend.png", "top_three_risk_paths.png",
-                "attack_paths.csv", "risk_summary.csv", "top_three_risk_paths.csv",
-                "top_three_multigraph_paths.csv", "computation_metrics.csv",
-            ):
-                self.assertTrue((output / name).exists(), name)
+            with (output / "computation_metrics.csv").open(newline="", encoding="utf-8-sig") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(len(rows), 1)
+            metrics = rows[0]
+            self.assertGreater(float(metrics["total_execution_seconds"]), 0)
+            self.assertEqual(metrics["path_enumeration_complete"], "True")
+            self.assertEqual(int(metrics["all_risk_paths"]), len(model["attack_paths"]))
+            expected = {
+                "attack_graph.json", "attack_graph.png", "top_three_risk_paths.png",
+                "attack_paths.csv", "risk_summary.csv", "computation_metrics.csv",
+            }
+            self.assertEqual({p.name for p in output.iterdir()}, expected)
+
 
 
 if __name__ == "__main__":
